@@ -14,7 +14,7 @@ De publicatie-app van de vereniging mag alleen de websiteworkflow starten. Een w
 
 ## Toegang en vrijgave
 
-De GitHub Apps voor webredactie en publicatie zijn eigendom van de organisatie. Webredactie heeft inhoudsrechten op website-inhoud. Publicatie heeft Actions-rechten op website. De tijdelijke inrichtingsapp is tot die twee projectrepositories beperkt en wordt na inrichting ingetrokken. De sleutels en de Cloudflare-tokens op de beheercomputer zijn versleuteld voor de Windows-gebruiker. Een verenigingsbeheerder kan via de eigen dashboards zelfstandig nieuwe sleutels uitgeven.
+De GitHub Apps voor webredactie en publicatie zijn eigendom van de organisatie. Webredactie heeft inhoudsrechten op website-inhoud. Publicatie heeft Actions-rechten op website. Op 29 november 2026 is de tijdelijke installatie voor beide repositories ingetrokken. Vervolgens bevestigde GitHub dat de installatie afwezig is en dat de redactie- en publicatie-app elk alleen hun toegewezen repository bereiken. De sleutels en de Cloudflare-tokens op de beheercomputer zijn versleuteld voor de Windows-gebruiker. Een verenigingsbeheerder kan via de eigen dashboards zelfstandig nieuwe sleutels uitgeven.
 
 De opdrachtgever koos één persoonlijke tester met de rol redacteur. Die toetst zelfstandig beeld, tekst, toevoegen, verslepen, publiceren en herstellen op ontwikkeling. De hoofdredactie toetst pagina’s aanmaken en verplaatsen, menuzichtbaarheid en interne toegang. Registreer de datum en hun bevindingen vóór de livegang.
 
