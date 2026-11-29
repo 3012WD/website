@@ -16,7 +16,7 @@ if (formulier && !/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[\w.-
     <div class="briefkeuzes">
       <section id="inschrijven">
         <h2>Inschrijven</h2>
-        {formulier ? <form method="post" action={formulier}>
+        {formulier ? <form method="post" action={ontwikkel ? '/_nieuwsbrief' : formulier}>
           <input type="hidden" name="actie" value="aanvragen"/>
           <label for="briefadres">Je e-mailadres</label>
           <input id="briefadres" name="adres" type="email" autocomplete="email" maxlength="254" required/>
@@ -27,7 +27,7 @@ if (formulier && !/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[\w.-
       </section>
       <section id="uitschrijven">
         <h2>Uitschrijven</h2>
-        {formulier ? <form method="post" action={formulier}>
+        {formulier ? <form method="post" action={ontwikkel ? '/_nieuwsbrief' : formulier}>
           <input type="hidden" name="actie" value="uitschrijflink"/>
           <label for="afmeldadres">Het e-mailadres waarop je de nieuwsbrief krijgt</label>
           <input id="afmeldadres" name="adres" type="email" autocomplete="email" maxlength="254" required/>

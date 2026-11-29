@@ -22,3 +22,9 @@ De proef leest een gezamenlijk Google-document, zet de titel en alinea’s om na
 6. Bij een laag quotum kan een bevoegde verzender later dezelfde editie hervatten. Een afgemeld adres wordt bij de volgende uitvoering overgeslagen. Een onzekere uitkomst blijft gemarkeerd voor handmatige vergelijking met de ontvangen mails. Meet afzender, SPF/DKIM/DMARC en ontvangst bij de afgesproken providers en bewaar het bewijs in Drive. Maak de gecontroleerde publieke editie apart in het CMS.
 7. Productielijst, automatische verzending van volledige campagnes, eventuele Workspace-bezorgbeperkingen en overdracht van de verzendidentiteit worden met de vzw afzonderlijk getoetst. De aangeleverde code laat alleen proefverkeer toe en archiveert elke proefeditie hoogstens één keer. Richt voor de volledige lijst een blijvende wachtrij en quota-opvolging in na de interne ontvangstproef.
 
+
+## Afzonderlijk ontwikkelregister
+
+Het Apps Script-project voor ontwikkeling combineert de gedeelde inschrijfcode met ontwikkeling/Register.gs en het manifest uit diezelfde map. De initializer maakt eenmaal een eigen Google Sheet met de tijdzone Europe/Brussels. Google bepaalt de standaardlandinstelling. De aangevraagde Drive-machtiging betreft alleen de bestanden van deze app. De ontwikkelcode beperkt mail tot het verenigingsadres.
+
+De ingelogde tester gebruikt het nieuwsbriefgedeelte van de ontwikkelsite. De Worker ontvangt de aanvraag, controleert de oorsprong en meldt zich met zijn afgeschermde dienstsleutel bij de webapp aan. Bevestiging en afmelding vereisen elk een afzonderlijke klik. De Google-webapp geeft directe aanvragen zonder sleutel de status geweigerd. Het uitvoeringsadres staat uitsluitend in het GitHub-environment dev en in de afgeschermde Workerconfiguratie.

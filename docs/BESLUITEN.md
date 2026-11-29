@@ -9,3 +9,4 @@
 | 29 november 2026 | De beoordeling gebeurt op dev. Na goedkeuring gaat main op www.3012wd.be live. Er is geen compatibiliteitseis voor oude proeflinks of QR-codes. | Vereniging |
 | 29 november 2026 | De opdrachtgever haalt de oorspronkelijke Google Site zelf offline. Na de gecontroleerde livegang worden de oude proefomgeving en de toegang van dj-ellen beëindigd. | Opdrachtgever en technische beheerder |
 
+| 29 november 2026 | Eén persoonlijke tester volstaat voor de visuele redactietoets op dev. De afgeschermde nieuwsbriefproef loopt via de eigen Worker en een Google-webapp die de dienstsleutel controleert. | Opdrachtgever en verenigingsbeheerder |

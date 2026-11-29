@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 
 const beheer = await readFile(new URL('../diensten/nieuwsbrief/Proefnieuwsbrief.gs', import.meta.url), 'utf8');
-const formulier = await readFile(new URL('../diensten/nieuwsbrief/inschrijving/Inschrijving.gs', import.meta.url), 'utf8');
+const formulier = (await Promise.all(['Inschrijving.gs','Register.gs'].map(naam => readFile(new URL('../diensten/nieuwsbrief/inschrijving/'+naam,import.meta.url),'utf8')))).join('\n');
 function proef() {
   const config = new Map(Object.entries({ PROEFVERZENDERS:'een@example.test,twee@example.test', TESTADRESSEN:'buur@example.test',
     ARCHIEFADRES:'archief@example.test', PROEFEDITIE:'proef', PROEFFORMULIER:'https://script.google.com/macros/s/fictief/exec', PROEFREGISTER:'test', PROEFDOCUMENT:'test' }));

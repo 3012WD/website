@@ -16,7 +16,11 @@ De publicatie-app van de vereniging mag alleen de websiteworkflow starten. Een w
 
 De GitHub Apps voor webredactie en publicatie zijn eigendom van de organisatie. Webredactie heeft inhoudsrechten op website-inhoud. Publicatie heeft Actions-rechten op website. De tijdelijke inrichtingsapp is tot die twee projectrepositories beperkt en wordt na inrichting ingetrokken. De sleutels en de Cloudflare-tokens op de beheercomputer zijn versleuteld voor de Windows-gebruiker. Een verenigingsbeheerder kan via de eigen dashboards zelfstandig nieuwe sleutels uitgeven.
 
-Twee vrijwilligers toetsen zelfstandig beeld, tekst, toevoegen, verslepen, publiceren en herstellen op ontwikkeling. De hoofdredactie toetst pagina’s aanmaken en verplaatsen, menuzichtbaarheid en interne toegang. Registreer de datum en hun bevindingen vóór de livegang.
+De opdrachtgever koos één persoonlijke tester met de rol redacteur. Die toetst zelfstandig beeld, tekst, toevoegen, verslepen, publiceren en herstellen op ontwikkeling. De hoofdredactie toetst pagina’s aanmaken en verplaatsen, menuzichtbaarheid en interne toegang. Registreer de datum en hun bevindingen vóór de livegang.
 
 Het bestuur beslist over de domeinomschakeling en de eerste nieuwsbrief. De opdrachtgever bewaart de oude Google Site privé en zet haar zelf offline. Na de livecontrole verwijdert een bevoegde beheerder de oude proefdiensten en beëindigt de persoonlijke projecttoegang van dj-ellen.
 
+
+## Online controle van 29 november 2026
+
+De technische toets met de verenigingsidentiteit doorliep aanmelden, concept bewaren, publiceren, de bezoekerspagina openen en de eerdere welkomsttekst herstellen. De besloten ontwikkeling gebruikt een eigen Firebase-project en een Europese D1-database. De nieuwsbrief heeft een afzonderlijk Google-register. De testdienst accepteert alleen de beveiligde Worker en het interne verenigingsadres. De Keys van Cloudflare-beheer en -uitrol vervallen respectievelijk op 29 december 2026 en 29 november 2027. Google bewaart het register onder de verenigingsidentiteit.

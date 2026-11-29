@@ -1,3 +1,4 @@
+import { nieuwsbrieftest } from './nieuwsbrief.mjs'
 import { createRemoteJWKSet, jwtVerify, importPKCS8, SignJWT } from 'jose'
 import { behandel, Fout } from './redactie.mjs'
 const sleutels = new Map()
@@ -148,6 +149,7 @@ export default {
         ),
       )
     const pad = url.pathname
+    if (pad === '/_nieuwsbrief') return nieuwsbrieftest(req, env, asset)
     if (pad === '/' && env.INHOUD_TAK === 'main')
       return Response.redirect(url.origin + '/beheer/werkplaats/', 302)
     try {

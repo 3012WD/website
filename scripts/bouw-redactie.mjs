@@ -116,3 +116,9 @@ console.log(
     cat.beelden.length +
     ' vrijgegeven beelden. Publieke uitvoer: dist. Afgeschermde editor: .wd/werkplaats.',
 )
+
+if (process.env.WD_OMGEVING === 'ontwikkeling')
+  await schrijf(
+    join(werk, '_redactie/nieuwsbrief.json'),
+    JSON.stringify({ adres: process.env.PUBLIC_NIEUWSBRIEF_FORMULIER || '' }),
+  )

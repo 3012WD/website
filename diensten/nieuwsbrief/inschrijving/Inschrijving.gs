@@ -2,7 +2,7 @@
 const kolommen = ['E-mailadres','Status','Aangevraagd','Bevestigd','Afgemeld','Bevestigingshash','Vervalt','Afmeldcode','Herkomst'];
 
 function instellingen_() { return PropertiesService.getScriptProperties(); }
-function formulierUrl_() { return ScriptApp.getService().getUrl(); }
+function formulierUrl_() { return typeof ontwikkelFormulierUrl_ === 'function' ? ontwikkelFormulierUrl_() : ScriptApp.getService().getUrl(); }
 function code_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
 function hash_(tekst) {
   return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, tekst, Utilities.Charset.UTF_8));
@@ -16,6 +16,7 @@ function pagina_(titel, inhoud) {
   return HtmlService.createHtmlOutput(html).setTitle(titel).addMetaTag('viewport','width=device-width, initial-scale=1');
 }
 function doGet(e) {
+  if (typeof ontwikkelTransport_ === 'function') return pagina_('Nieuwsbrief','<p>Open de nieuwsbriefpagina op de beveiligde ontwikkelsite.</p>');
   const { actie = '', code = '' } = e?.parameter || {};
   const post = '<form method="post" action="' + ontsnap_(formulierUrl_()) + '">';
   if (actie === 'uitschrijflink') {
@@ -30,17 +31,10 @@ function doGet(e) {
   return pagina_('Nieuwsbrief van 3012WD', post + '<input type="hidden" name="actie" value="aanvragen"><label>Je e-mailadres <input name="adres" type="email" required maxlength="254" autocomplete="email"></label>' +
     '<label><input type="checkbox" name="toestemming" value="ja" required> Ik wil de nieuwsbrief van 3012WD ontvangen.</label><button>Bevestigingsmail aanvragen</button></form>');
 }
-function register_() {
-  const book = SpreadsheetApp.openById(instellingen_().getProperty('PROEFREGISTER'));
-  let blad = book.getSheetByName('Inschrijvingen');
-  if (!blad) { blad = book.insertSheet('Inschrijvingen'); blad.appendRow(kolommen); }
-  if (blad.getRange(1,1,1,kolommen.length).getValues()[0].join('|') !== kolommen.join('|')) throw new Error('Onverwachte registerindeling.');
-  return blad;
-}
 function adresToegelaten_(adres) {
   if (adres.length > 254 || !/^[a-z0-9][a-z0-9._+%-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(adres)) return false;
   const opties = instellingen_();
-  if (opties.getProperty('MODUS') === 'publiek') return true;
+  if (isPubliek_()) return true;
   return (opties.getProperty('TESTADRESSEN') || '').split(',').some(s => s.trim().toLowerCase() === adres);
 }
 function verwerkAanvraag_(adres, blad, rijen, nu) {
@@ -51,9 +45,7 @@ function verwerkAanvraag_(adres, blad, rijen, nu) {
   if (!MailApp.getRemainingDailyQuota()) return;
   const code = code_();
   const regel = [adres,'in afwachting',new Date(nu),'',oud?.[4] || '', hash_(code),new Date(nu + 48 * 3600000), '', 'Website · expliciete aanmelding'];
-  if (positie < 0) blad.appendRow(regel);
-  else blad.getRange(positie + 2,1,1,kolommen.length).setValues([regel]);
-  SpreadsheetApp.flush();
+  blad.bewaar(positie, regel);
   MailApp.sendEmail({to:adres,subject:'[3012WD] Bevestig je inschrijving', name:'3012WD',body:'Bevestig je inschrijving binnen 48 uur via ' + formulierUrl_() + '?actie=bevestigen&code=' + code});
 }
 function stuurAfmeldlink_(adres, rijen, nu) {
@@ -75,28 +67,32 @@ function verwerkKeuze_(actie, code, blad, rijen, nu) {
   rij[1] = bevestigen ? 'actief' : 'afgemeld';
   rij[bevestigen ? 3 : 4] = new Date(nu);
   rij[5] = ''; rij[6] = ''; rij[7] = bevestigen ? code_() : '';
-  blad.getRange(positie + 2,1,1,kolommen.length).setValues([rij]);
-  SpreadsheetApp.flush();
+  blad.bewaar(positie, rij);
   return true;
 }
 function doPost(e) {
   const p = e?.parameter || {};
+  if (typeof ontwikkelTransport_ === 'function') return ontwikkelTransport_(p);
+  const resultaat = verwerkFormulier_(p);
+  return pagina_(resultaat.titel, '<p>' + resultaat.tekst + '</p>');
+}
+function verwerkFormulier_(p) {
   const slot = LockService.getScriptLock();
-  if (!slot.tryLock(2000)) return pagina_('Even geduld','<p>Probeer het over een ogenblik opnieuw.</p>');
+  if (!slot.tryLock(2000)) return {uitkomst:'bezet',titel:'Even geduld',tekst:'Probeer het over een ogenblik opnieuw.'};
   try {
     const blad = register_();
-    const rijen = blad.getDataRange().getValues().slice(1);
+    const rijen = blad.lees();
     if (p.actie === 'uitschrijflink') {
       stuurAfmeldlink_(String(p.adres || '').trim().toLowerCase(),rijen,Date.now());
-      return pagina_('Uitschrijven','<p>Als dit adres een actieve inschrijving heeft, ontvang je een persoonlijke afmeldlink.</p>');
+      return {uitkomst:'uitschrijflink',titel:'Uitschrijven',tekst:'Als dit adres een actieve inschrijving heeft, ontvang je een persoonlijke afmeldlink.'};
     }
     if (p.actie === 'aanvragen' && p.toestemming === 'ja') {
       verwerkAanvraag_(String(p.adres || '').trim().toLowerCase(),blad,rijen,Date.now());
-      return pagina_('Nieuwsbrief','<p>Als je inschrijving nog moet worden bevestigd, ontvang je hiervoor een e-mail. Controleer ook je map met ongewenste berichten.</p>');
+      return {uitkomst:'aanvragen',titel:'Nieuwsbrief',tekst:'Als je inschrijving nog moet worden bevestigd, ontvang je hiervoor een e-mail. Controleer ook je map met ongewenste berichten.'};
     }
     if ((p.actie === 'bevestigen' || p.actie === 'afmelden') && verwerkKeuze_(p.actie,String(p.code || ''),blad,rijen,Date.now())) {
-      return pagina_('Nieuwsbrief',p.actie === 'bevestigen' ? '<p>Je inschrijving is bevestigd.</p>' : '<p>Je bent uitgeschreven.</p>');
+      return {uitkomst:p.actie,titel:'Nieuwsbrief',tekst:p.actie === 'bevestigen' ? 'Je inschrijving is bevestigd.' : 'Je bent uitgeschreven.'};
     }
-    return pagina_('Nieuwsbrief','<p>Deze link is verlopen of al verwerkt.</p>');
+    return {uitkomst:'ongeldig',titel:'Nieuwsbrief',tekst:'Deze link is verlopen of al verwerkt.'};
   } finally { slot.releaseLock(); }
 }
