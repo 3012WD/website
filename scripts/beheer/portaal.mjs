@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { verbinding } from './cloud-omgeving.mjs'
 const tak = process.argv[2]
 if (!['dev', 'main'].includes(tak)) throw Error('Kies een omgeving.')
+if (tak === 'main' && process.env.WD_PRODUCTIE_VRIJGEGEVEN !== 'ja')
+  throw Error('De vereniging moet de productie-uitrol eerst vrijgeven.')
 const test = tak === 'dev',
   id = test ? 'wd-ontwikkeling' : 'wd-productie'
 const firebase = JSON.parse(await readFile('.wd/' + id + '.json', 'utf8'))
@@ -15,7 +17,7 @@ const cfg = {
   name: naam,
   main: resolve('diensten/buurtportaal/worker.mjs'),
   compatibility_date: '2026-11-20',
-  workers_dev: false,
+  workers_dev: !test,
   preview_urls: false,
   d1_databases: [
     { binding: 'DB', database_name: naam, database_id: db, jurisdiction: 'eu' },

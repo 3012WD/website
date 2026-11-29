@@ -244,25 +244,34 @@ function tekenOverzicht() {
         acties.append(knop(actie === 'goedkeuren' ? 'Goedkeuren' : 'Afwijzen', () => beslis(r, actie)));
     if (gebruiker.redacteur && r.publiek)
       acties.append(
-        knop('Van de site halen', () => {
-          if (confirm('Deze bijdrage van de publieke site halen?')) beslis(r, 'verbergen');
-        }),
+        knop('Van de site halen', () => bevestigBesluit(r, 'verbergen')),
       );
     if (gebruiker.redacteur && isOrganisatie(r) && r.publiek && r.eigenaar)
       acties.append(
-        knop('Beheerrecht intrekken', () => {
-          if (confirm('Beheerrecht voor dit organisatieprofiel intrekken?')) beslis(r, 'intrekken');
-        }),
+        knop('Beheerrecht intrekken', () => bevestigBesluit(r, 'intrekken')),
       );
     if (r.publiek) {
       const a = element('a', 'Publieke pagina');
-      const weergave = !api ? '&oefen=1' : interneProef ? '&proef=1' : '';
+      const weergave = !api ? '&oefen=1' : '';
       a.href = portaalPad('buurtbijdrage/?id=' + r.id + weergave);
       acties.append(a);
     }
     if (acties.childElementCount) kaart.append(acties);
     box.append(kaart);
   }
+}
+function bevestigBesluit(r, actie) {
+  const venster = el('portaalbesluit');
+  const titel = '‘' + r.voorstel.titel + '’';
+  el('besluitvraag').textContent = actie === 'verbergen'
+    ? titel + ' van de site halen?'
+    : 'Het beheerrecht voor ' + titel + ' intrekken?';
+  el('besluitannuleren').onclick = () => venster.close();
+  el('besluitbevestigen').onclick = () => {
+    venster.close();
+    beslis(r, actie);
+  };
+  venster.showModal();
 }
 function beslis(r, actie) {
   return handel(async () => {

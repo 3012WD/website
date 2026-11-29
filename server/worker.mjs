@@ -152,6 +152,8 @@ export default {
     if (env.INHOUD_TAK === 'dev' && pad.startsWith('/buurtapi/')) {
       const doel = new URL(req.url)
       doel.pathname = pad.slice('/buurtapi'.length)
+      if (req.method === 'GET' && (doel.pathname === '/publiek' || doel.pathname.startsWith('/foto/')))
+        doel.searchParams.set('proef', '1')
       const intern = new Request(doel, req)
       intern.headers.delete('Cookie')
       intern.headers.delete('Cf-Access-Jwt-Assertion')

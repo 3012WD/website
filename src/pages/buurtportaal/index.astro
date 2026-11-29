@@ -37,7 +37,12 @@ const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
     </form>
     <section><h2 id="overzichtstitel">Mijn bijdragen</h2><div id="bijdragen"></div></section>
     <p id="lokale-links" hidden={!lokaal} class="portaalacties"><a href={pad('verenigingen/?oefen=1')}>Proefverenigingen bekijken</a><a href={pad('ondernemers/?oefen=1')}>Proefondernemers bekijken</a><a href={pad('agenda/?oefen=1')}>Proefagenda bekijken</a></p>
-  </section><noscript>Schakel JavaScript in om het buurtportaal te gebruiken.</noscript>
+  </section>
+  <dialog id="portaalbesluit" aria-labelledby="besluitvraag">
+    <p id="besluitvraag"></p>
+    <div class="portaalacties"><button type="button" id="besluitannuleren" autofocus>Annuleren</button><button type="button" id="besluitbevestigen">Bevestigen</button></div>
+  </dialog>
+  <noscript>Schakel JavaScript in om het buurtportaal te gebruiken.</noscript>
 </article>
 <script>import '../../lib/portaal-ui.mjs';</script>
 </Site>
