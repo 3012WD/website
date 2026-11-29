@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
+import privacy from '../../../redactie/vaste-paginas/privacy.json';
+
+const tekst = maakDorpsweergave(import.meta.env.BASE_URL)(privacy.inhoud);
+---
+
+<Site titel={privacy.titel + ' · 3012WD'}>
+  <article class="breedte binnenpagina leespagina">
+    <h1>{privacy.titel}</h1>
+    <Fragment set:html={tekst} />
+  </article>
+</Site>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><style>
+body{font:1rem/1.5 system-ui;color:#293b2d;background:#faf6ec;margin:1rem auto;max-width:48rem;padding:1rem}button{font:inherit;padding:.5rem .8rem;margin:.3rem}pre{white-space:pre-wrap;font:inherit}output{display:block;padding:1rem 0}</style></head>
+<body><h1>Nieuwsbriefproef</h1><p id="info"></p><article><h2 id="titel"></h2><pre id="tekst"></pre></article>
+<button id="laden">Tekst uit Docs ophalen</button><button id="proef">Voorbeeld naar mezelf sturen</button><button id="verzenden">Goedgekeurde proef verzenden</button><output aria-live="polite" id="melding"></output>
+<script>
+const kies = id => document.getElementById(id);
+function werk(actie,klaar) {
+  document.querySelectorAll('button').forEach(knop=>knop.disabled=true);
+  const stop=()=>document.querySelectorAll('button').forEach(knop=>knop.disabled=false);
+  const server=google.script.run.withFailureHandler(fout=>{stop();kies('melding').textContent=fout.message})
+    .withSuccessHandler(data=>{stop();klaar(data)});
+  server[actie]();
+}
+function laden(){werk('leesProefeditie',d=>{kies('titel').textContent=d.titel;kies('tekst').textContent=d.tekst;
+  kies('info').textContent='Editie '+d.editie+' · '+d.aantal+' actieve testadressen · resterend dagquotum '+d.quotum;kies('melding').textContent='Tekst opgehaald.'})}
+kies('laden').onclick=laden;
+kies('proef').onclick=()=>werk('verstuurVoorbeeld',antwoord=>kies('melding').textContent=antwoord);
+kies('verzenden').onclick=()=>werk('verstuurProefeditie',r=>kies('melding').textContent=r.ingediend+' ingediend · '+r.overgeslagen+' overgeslagen · '+r.teOnderzoeken+' te onderzoeken · '+r.wachtOpQuotum+' wacht op quotum.');
+laden();
+</script></body></html>

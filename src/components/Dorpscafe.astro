@@ -1,0 +1,36 @@
+---
+import { versiepad } from '../lib/versiepad';
+import { pad } from '../lib/paden';
+import '../css/dorpscafe.css';
+const { pagina } = Astro.props;
+const datum = new Intl.DateTimeFormat('nl-BE', { timeZone:'Europe/Brussels', weekday:'long', day:'numeric', month:'long', year:'numeric' })
+  .format(new Date(pagina.datum+'T12:00:00Z'));
+const uren = [pagina.aanvang,pagina.einde].filter(Boolean).map(u => u.replace(/:00$/,'').replace(':','.') ).join(' tot ') + ' uur';
+const plaatjes = pagina.blokken.filter(blok => blok.type === 'beeld' && blok.beeld.bestand !== pagina.beeld?.bestand);
+const pdfpad = (bestand:string) => versiepad('affiches/dorpscafe-2026/'+bestand);
+---
+<article class="breedte dorpscafe">
+  <a class="cafe-terug" href={pad('agenda/')}>← Dorpsagenda</a>
+  <header class="cafe-kop">
+    <div><p class="cafe-datum"><time data-wd-activiteit="datum" datetime={pagina.datum}>{datum}</time></p>
+      <h1 data-wd-activiteit="titel">{pagina.titel}</h1><p data-wd-activiteit="intro" class="cafe-intro">{pagina.intro}</p>
+      <dl class="cafe-praktisch"><div><dt>Wanneer</dt><dd data-wd-activiteit="aanvang">{uren}</dd></div><div><dt>Waar</dt><dd data-wd-activiteit="locatie">{pagina.locatie}</dd></div>
+        {pagina.toegang && <div><dt>Toegang</dt><dd>{pagina.toegang}</dd></div>}
+      </dl>
+      {pagina.status !== 'gepland' && <p class="cafe-status">{pagina.status === 'afgelast' ? 'Afgelast' : 'Verplaatst'}</p>}
+      <a class="knop" href={pad('agenda/dorpscafe-2026.ics')} download>In mijn agenda bewaren</a>
+    </div>
+  </header>
+  <div class="cafe-programma"><section><h2>Op het programma</h2><ul>{pagina.programma.map(tekst => <li>{tekst}</li>)}</ul></section>
+    <section class="cafe-affiche"><h2>De affiche</h2>
+      <a class="cafe-affichelink" href={pdfpad('dorpscafe-a4.pdf')}>
+        <img src={pdfpad('dorpscafe-voorbeeld.webp')} alt="" width="600" height="849" loading="lazy" decoding="async"/>
+        <span>Open de affiche op A4 (pdf)</span>
+      </a>
+      <a class="cafe-webaffiche" href={pdfpad('dorpscafe-web.png')} download>Download de affiche als afbeelding</a>
+    </section>
+  </div>
+  {plaatjes.length > 0 && <section class="cafe-galerij"><h2>In de pastorij en de tuin</h2>
+    <div>{plaatjes.map(blok => <figure><img loading="lazy" decoding="async" src={versiepad(blok.beeld.bestand)} alt={blok.beeld.alt}/>{blok.bijschrift && <figcaption>{blok.bijschrift}</figcaption>}</figure>)}</div>
+  </section>}
+</article>

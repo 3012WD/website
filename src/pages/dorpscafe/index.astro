@@ -1,0 +1,7 @@
+---
+import Site from '../../layouts/Site.astro';
+import Dorpscafe from '../../components/Dorpscafe.astro';
+import { vind } from '../../lib/inhoud';
+const pagina = vind('activiteit', 'dorpscafe-2026');
+---
+<Site kopbeeld={pagina.beeld} volledigBeeld="Bekijk de volledige illustratie" titel="Dorpscafé · 3012WD"><Dorpscafe pagina={pagina}/></Site>

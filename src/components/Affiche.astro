@@ -1,0 +1,14 @@
+---
+import { pad, paginapad, datumtekst } from '../lib/paden';
+const { activiteit, bijschrift, afdruk = false } = Astro.props;
+---
+<article class:list={['affiche', { 'affiche-afdruk': afdruk }]}>
+  <img src={pad(activiteit.beeld?.bestand ?? '/illustraties/vlak.webp')} alt={activiteit.beeld?.alt ?? ''} width="1800" height="600" loading={afdruk ? 'eager' : 'lazy'} />
+  <div>
+    <p class="metatekst">3012WD · {afdruk ? 'Afficheproef' : 'In de kijker'}</p>
+    <h2>{activiteit.titel}</h2>
+    <p>{bijschrift}</p>
+    <p><strong>{datumtekst(activiteit.datum)} · {activiteit.aanvang}</strong><br />{activiteit.locatie}</p>
+    {!afdruk && <a class="knop" href={paginapad(activiteit)}>Bekijk de activiteit</a>}
+  </div>
+</article>

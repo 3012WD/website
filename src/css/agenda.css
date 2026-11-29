@@ -1,0 +1,28 @@
+.agenda-pagina {max-width:75rem;margin-inline:auto;padding:clamp(1rem,3vw,3rem)}
+.agenda-pagina header,.agenda-maandkop,.agenda-keuzes {display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.agenda-pagina header,.agenda-maandkop {justify-content:space-between}
+.agenda-pagina h1 {margin-block:.25em}
+.agenda-keuzes {margin:1.5rem 0;gap:.5rem}
+.agenda-pagina button {color:inherit;background:transparent;font:inherit;border:1px solid currentColor;border-radius:1.5rem;padding:.4rem .95rem;min-height:2.75rem;cursor:pointer}
+.agenda-keuzes button[aria-pressed=true] {background:#823c2c;color:#fff;border-color:#823c2c}
+.agenda-pagina [hidden],.agenda-kaarten[hidden] {display:none!important}
+.agenda-pagina ul,.agenda-kort ul {list-style:none;padding:0;margin:0}
+.agenda-pagina li,.agenda-kort li {border-block-end:1px solid currentColor;padding:.7rem 0}
+.agenda-pagina li h3,.agenda-pagina li p {margin:.2rem 0}
+.agenda-maandkop h2 {margin:.25em 0;text-transform:capitalize}
+.agenda-pagina table {width:100%;border-collapse:collapse;table-layout:fixed;margin-top:1rem}
+.agenda-pagina td,.agenda-pagina th {border:1px solid currentColor;overflow-wrap:anywhere;padding:.45rem;vertical-align:top}
+.agenda-pagina th {text-align:left}
+.agenda-pagina td {height:4.5rem}
+.agenda-pagina td a {display:block;font-size:.85em;line-height:1.3;margin-top:.35rem}
+.agenda-pagina td[aria-current=date] span {display:inline-block;border-radius:2rem;padding:0 .35em;background:#823c2c;color:white}
+.agenda-archief {margin-block:2rem}
+.agenda-kaarten {padding-block-start:clamp(1.75rem,4vw,3.5rem)}
+.agenda-kaarten h2 {margin-block:0 1rem}
+.agenda-kaartengroep {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1rem}
+.agenda-kaartengroep article {display:grid;grid-template-columns:minmax(0,1fr) clamp(5rem,29%,19rem);align-items:center;gap:clamp(.6rem,2vw,1.4rem);padding:clamp(.75rem,2vw,1.2rem);border:1px solid var(--lijn);border-radius:1rem;background:var(--papier)}
+.agenda-kaarttekst {min-width:0;overflow-wrap:anywhere}
+.agenda-kaarttekst h3 {margin:.25rem 0 .5rem}
+.agenda-kaarttekst p {margin:.45rem 0}
+.agenda-kaartengroep article img {display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:.55rem}
+@media(max-width:36rem){.agenda-pagina td,.agenda-pagina th{padding:.2rem}.agenda-pagina td{height:3rem}.agenda-maandkop{gap:.35rem}}

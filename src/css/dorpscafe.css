@@ -1,0 +1,27 @@
+.dorpscafe {margin-block:1.25rem 4rem}
+.cafe-terug {display:inline-block;margin:0 0 1rem}
+.cafe-kop {max-width:66rem;border-bottom:1px solid var(--lijn);padding-bottom:1.3rem}
+.cafe-kop h1 {font-size:clamp(3rem,7.2vw,6rem);line-height:1.03;letter-spacing:-.065em;margin:.15em 0}
+.cafe-datum {color:var(--accent);font-weight:750;margin:0}
+.cafe-datum::first-letter {text-transform:uppercase}
+.cafe-intro {font-size:1.2rem}
+.cafe-praktisch {margin:1rem 0;padding-block:.2rem .65rem;border-top:1px solid var(--lijn)}
+.cafe-praktisch div {display:grid;grid-template-columns:5.8em 1fr;gap:.45em;padding:.45rem 0;border-bottom:1px solid var(--lijn)}
+.cafe-praktisch dt {font-weight:750}
+.cafe-praktisch dd {margin:0}
+.cafe-programma {display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;padding:1.7rem 0;border-bottom:1px solid var(--lijn)}
+.cafe-programma h2,.cafe-galerij h2 {color:var(--water);font-size:clamp(1.65rem,3vw,2.7rem);letter-spacing:-.04em;line-height:1.1;margin:.3rem 0 1rem}
+.cafe-programma ul {padding-left:1.2em;margin:0}
+.cafe-affiche {max-width:24rem}
+.cafe-affichelink {display:block;width:fit-content;max-width:100%;font-weight:700}
+.cafe-affichelink img {display:block;width:min(100%,17rem);height:auto;border:1px solid var(--lijn);box-shadow:var(--schaduw)}
+.cafe-affichelink:hover img,.cafe-affichelink:focus-visible img {outline:2px solid var(--accent);outline-offset:2px}
+.cafe-affichelink span,.cafe-webaffiche {display:inline-block;margin-top:.55rem}
+.cafe-webaffiche {font-size:.95em}
+.cafe-galerij {margin-top:2rem}
+.cafe-galerij>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.35rem}
+.cafe-galerij figure {margin:0}
+.cafe-galerij img {width:100%;height:clamp(14rem,22vw,22rem);object-fit:contain;background:var(--papier);border:1px solid var(--lijn);border-radius:.75rem}
+.cafe-galerij figcaption {font-size:.94em;color:var(--sub);margin:.4rem .15rem}
+.cafe-status {font-weight:750;color:var(--accent)}
+@media(max-width:47rem){.cafe-programma{grid-template-columns:1fr}.cafe-programma{gap:1.2rem}.cafe-galerij img{height:auto;max-height:28rem}}

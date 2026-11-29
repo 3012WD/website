@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import { pad, datumtekst } from '../../lib/paden';
+import { nieuwsbrieven } from '../../lib/nieuwsbrieven';
+import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
+export function getStaticPaths() { return nieuwsbrieven.map(editie => ({params:{editie:editie.id},props:{editie}})); }
+const { editie } = Astro.props;
+const render = maakDorpsweergave(pad());
+---
+<Site titel={editie.titel + ' · Nieuwsbrief 3012WD'}><article class="breedte blok leespagina">
+  <a href={pad('nieuwsbrief/')}>Nieuwsbrief</a><h1>{editie.titel}</h1><time datetime={editie.datum}>{datumtekst(editie.datum)}</time>
+  <div set:html={render(editie.inhoud)}/>
+</article></Site>

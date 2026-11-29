@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icoon from '../../components/Icoon.astro';
+import { pad } from '../../lib/paden';
+---
+<Site titel="Lid worden · 3012WD"><section class="breedte binnenpagina"><header><h1>Lid worden</h1></header>
+<div class="keuzerij">
+  <article><Icoon naam="persoon" maat={32}/><h2>Buurtaccount</h2><p>Een eigen activiteit indienen of de pagina van je vereniging of onderneming beheren.</p><a class="knop" href={pad('buurtportaal/?actie=registreren')}>Buurtaccount maken</a></article>
+  <article><Icoon naam="hart" maat={32}/><h2>Lid van de vzw</h2><p>Iedereen die zich aan de beginselverklaring houdt, kan participeren. Vraag de vzw naar de mogelijkheden om aan te sluiten.</p><a class="knop" href="mailto:3012wd@gmail.com?subject=Aanvraag%20lidmaatschap%20vzw%203012WD">Vraag het aan de vzw</a></article>
+  <article><Icoon naam="mail" maat={32}/><h2>Nieuwsbrief</h2><p>Ontvang de nieuwsbrief van 3012WD in je mailbox.</p><a class="knop" href={pad('nieuwsbrief/')}>Naar de nieuwsbrief</a></article>
+</div></section></Site>

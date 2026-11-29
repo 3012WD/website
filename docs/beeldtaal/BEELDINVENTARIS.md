@@ -1,0 +1,21 @@
+# Visuele controle van de bestaande website
+
+Op 29 november 2026 zijn de 209 inhoudspagina’s van de toenmalige website uitgelezen. De afbeeldingen en mobiele varianten in die pagina’s verwezen naar 37 verschillende bestanden. Elk beeld is op een controleblad naast het [vaste stijlblad](stijlreferentie.webp) bekeken. De nieuwe dorpsreeks en de nieuwe tekeningen bij archiefstukken worden afzonderlijk beheerd.
+
+| Zichtbare beelden in de uitgangssituatie | Aantal | Beslissing en visuele onderbouwing |
+| --- | ---: | --- |
+| Openingscollage en mobiele montage | 2 | De vereniging keurde deze fotogebaseerde compositie goed. Zij bepaalt de lichte delen, het penwerk en het kleurcontrast van de huisstijl. Beide bestanden behouden. |
+| Voettekening, breed en mobiel | 2 | De drie gekozen toekomstaanzichten en hun zachte overgangen behouden. De herkenningspunten en hun volgorde blijven gelijk. |
+| Kaartlogo | 1 | Het bestaande kaartmerk ondersteunt de herkenbaarheid. De lijn- en kaartkleuren hebben elk een eigen betekenis. Behouden. |
+| Dorpscafé, zeven interieurillustraties | 7 | De twee kamers vormen het gekozen hoofdbeeld. Ook de andere zes interieurtekeningen gecontroleerd. De getekende tegels, rode muren en gladde lichte vlakken ogen strakker dan het bladwerk in de collage. De beelden passen onderling bij elkaar en houden de echte kleuren en de inrichting van de pastorij herkenbaar. De zeven tekeningen behouden. |
+| Petanque en de uitsnede op de kaart WD Sociaal | 2 | Het door de vereniging gekozen aanzicht met spelers langs de tuinmuur behouden. De uitsnede hoort bij dezelfde tekening. |
+| Dorpscafé-affiche | 1 | De webminiatuur gebruikt de gekozen prenten van de pastorij en de petanquebaan. De afdruk en de download blijven bij de activiteit. |
+| WD Milieu | 1 | De expliciet goedgekeurde uitsnede van de Bellefroid-oever uit de openingscollage behouden. |
+| Drie tekeningen van de pastorijtuin | 3 | De eerder herwerkte groentebedden, de ommuurde tuin en het gazon hebben plaatsvaste gebouwen, schaduwarcering en gedempte kleuren. Behouden. |
+| Moerbeitak | 1 | Behouden als de door de vereniging gekozen invulling van de voedselboskaart. De vruchten blijven op klein formaat herkenbaar. |
+| WD Algemeen, handel, verenigingen en nieuwsbrief | 4 | De vier thematische tekeningen gebruiken dunne donkere lijnen, korte arcering en het warme palet. Behouden als verbeelding van overleg, onderhoud van een fiets, een repetitie en redactioneel werk. Ze stellen geen herkenbare, specifiek benoemde dorpslocatie voor. |
+| Vier afzonderlijke dorpskoppen en vier toenmalige gidsfoto’s | 8 | De vier dorpskoppen tonen de bakstenen kerk, de gevelrij van Marie Thumas, de twee brugdekken en de winteroever. Bij de samenstelling van de productieversie zijn de fictieve profielen en hun twee afzonderlijke koptekeningen uit de gids verwijderd. |
+| Vogelvluchten van Bellefroid en Schorenshof, plus de kaart WD Ruimte | 3 | Felle vlakken en harde zwarte contouren vervangen door gewassen inkt en fijne penarcering. Beide nieuwe studies vertrekken van de echte winterorthofoto van 2024. Bij Bellefroid zijn de scheiding tussen de vijvers, het rechte kanaal en het viaduct nagelopen. Bij Schorenshof zijn de woonblokken, hun platte daken, het middengebied en de omringende straten nagelopen. De homepagekaart voor WD Ruimte gebruikt een uitsnede van hetzelfde beeld. [Bellefroid](../../public/illustraties/bellefroid-lucht.webp) · [Schorenshof](../../public/illustraties/schorenshof-lucht.webp) |
+| Ontwerpschets buurtcentrum en aanlegplan voedselbos | 2 | Het historische buurtcentrum is opnieuw getekend naar de eigen schets, met de drie openingen in het langwerpige dak. Het oorspronkelijke aanlegplan leverde de vier genummerde plantvakken, hun bochten en de bosrand. De tekeningen hebben dezelfde fijne pen en ivoorkleurige ondergrond als de illustraties bij de dorpspagina’s. [Voorstel buurtcentrum](../../public/illustraties/ruimte-voorstel.webp) · [Plantvakken](../../public/illustraties/voedselbos-plantvakken.webp) |
+
+De bronbestanden van de vier herwerkingen staan in de private inhoudsrepository onder `intern/beeldvorming/dossierbeelden/`. Bij een activiteit zonder eigen affichebeeld gebruikt de site de goedgekeurde collage.

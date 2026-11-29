@@ -1,0 +1,72 @@
+---
+import Site from '../../layouts/Site.astro';
+import { dorpspaginas, dorpspad, groepVan } from '../../lib/dorp';
+import { dorpsbeeld } from '../../lib/dorpsbeelden';
+import { maakDorpsweergave } from '../../lib/dorp-markdown.mjs';
+import { pad } from '../../lib/paden';
+import { functies } from '../../lib/migratieroutes.mjs';
+import '../../css/dorpsarchief.css';
+export function getStaticPaths() {
+  return dorpspaginas.map((pagina) => ({ params: { pad: pagina.oudpad.slice(1) }, props: { pagina } }));
+}
+const { pagina } = Astro.props;
+const functie = functies[pagina.oudpad];
+const groep = groepVan(pagina.oudpad);
+const hoofdstukken = dorpspaginas.filter(
+  (item) => item.oudpad.slice(0, item.oudpad.lastIndexOf('/')) === pagina.oudpad,
+);
+const boven = dorpspaginas.find(
+  (item) => item.oudpad === pagina.oudpad.slice(0, pagina.oudpad.lastIndexOf('/')),
+);
+const beeld = pagina.beeld ?? dorpsbeeld('dorp' + pagina.oudpad);
+const andereBeelden = pagina.galerij.filter(item => item.bestand.replace(/^\//, '') !== beeld.bestand.replace(/^\//, ''));
+const html = maakDorpsweergave(import.meta.env.BASE_URL)(pagina.inhoud);
+---
+
+<Site kopbeeld={beeld} titel={pagina.titel + ' · 3012WD'}>
+  <article class="dorpsartikel">
+    <nav class="dorpskruimels" aria-label="Kruimelpad">
+      <a href={pad('dorp/')}>Ons dorp</a>
+      {boven && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={dorpspad(boven.oudpad)}>{boven.titel}</a>
+        </>
+      )}
+    </nav>
+    <header class="artikelkop">
+      <div>
+        <p class="dorpsrubriek">{groep.titel}</p>
+        <h1>{pagina.titel}</h1>
+      </div>
+    </header>
+    {functie && (
+      <p>
+        <a href={pad(functie.route)}>{functie.label}</a>
+      </p>
+    )}
+    <div class="brontekst" set:html={html} />
+    {andereBeelden.length > 0 && (
+      <div class="dorpsbeeldreeks">
+        {andereBeelden.map((illustratie) => (
+          <figure>
+            <img loading="lazy" src={pad(illustratie.bestand)} alt={illustratie.alt} />
+            {illustratie.bijschrift && <figcaption>{illustratie.bijschrift}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    {hoofdstukken.length > 0 && (
+      <section class="dorpverder">
+        <h2>Meer over {pagina.titel}</h2>
+        <ul>
+          {hoofdstukken.map((item) => (
+            <li>
+              <a href={dorpspad(item.oudpad)}>{item.titel}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Site>

@@ -1,0 +1,44 @@
+---
+import Site from '../../layouts/Site.astro';
+import { pad, datumtekst } from '../../lib/paden';
+import { nieuwsbrieven } from '../../lib/nieuwsbrieven';
+const formulier = process.env.PUBLIC_NIEUWSBRIEF_FORMULIER || '';
+const ontwikkel = process.env.WD_OMGEVING === 'ontwikkeling';
+if (formulier && !/^https:\/\/script\.google\.com\/(?:macros\/s|a\/macros\/[\w.-]+\/s)\/[\w-]+\/exec$/.test(formulier)) {
+  throw new Error('Verwacht de openbare uitvoerings-URL van het Google-inschrijfformulier.');
+}
+---
+<Site titel="Nieuwsbrief · 3012WD">
+  <article class="breedte blok leespagina">
+    <header><h1>Nieuwsbrief</h1></header>
+    <p class="intro">Wat staat er te gebeuren in Wilsele-Dorp? 3012WD mailt regelmatig over ontmoetingen, activiteiten en dossiers die het dorp aangaan.</p>
+    <p>Zo lees je over een nieuw speelplein, een feest in de tuin of een natuuractiviteit. Ook een openbaar onderzoek, zoals dat over de Marie-Thumassite, kan aanleiding zijn voor een editie. We sturen de nieuwsbrief wanneer er nieuws is.</p>
+    <div class="briefkeuzes">
+      <section id="inschrijven">
+        <h2>Inschrijven</h2>
+        {formulier ? <form method="post" action={formulier}>
+          <input type="hidden" name="actie" value="aanvragen"/>
+          <label for="briefadres">Je e-mailadres</label>
+          <input id="briefadres" name="adres" type="email" autocomplete="email" maxlength="254" required/>
+          <label class="brieftoestemming"><input name="toestemming" value="ja" type="checkbox" required/> Ik wil de nieuwsbrief van 3012WD ontvangen.</label>
+          <button class="knop" type="submit">Bevestigingsmail aanvragen</button>
+          <p>Open de link in je mail binnen 48 uur om je inschrijving te bevestigen.</p>
+        </form> : ontwikkel ? <p>Nieuwsbriefinschrijvingen zijn in deze omgeving beperkt tot interne mailtests.</p> : <a href="mailto:3012wd@gmail.com?subject=Inschrijving%20nieuwsbrief">Vraag je inschrijving aan bij 3012WD</a>}
+      </section>
+      <section id="uitschrijven">
+        <h2>Uitschrijven</h2>
+        {formulier ? <form method="post" action={formulier}>
+          <input type="hidden" name="actie" value="uitschrijflink"/>
+          <label for="afmeldadres">Het e-mailadres waarop je de nieuwsbrief krijgt</label>
+          <input id="afmeldadres" name="adres" type="email" autocomplete="email" maxlength="254" required/>
+          <button class="knop" type="submit">Persoonlijke afmeldlink aanvragen</button>
+          <p>Open de link in je mail en kies Uitschrijven. Je kunt hiervoor ook de afmeldlink uit een nieuwsbrief gebruiken.</p>
+        </form> : ontwikkel ? <p>Afmelden wordt getest met het afzonderlijke ontwikkelregister.</p> : <a href="mailto:3012wd@gmail.com?subject=Uitschrijving%20nieuwsbrief">Vraag je uitschrijving aan bij 3012WD</a>}
+      </section>
+    </div>
+    <p>Je hebt hiervoor geen buurtaccount nodig. <a href={pad('privacy/')}>Lees hoe we je gegevens gebruiken.</a></p>
+    {nieuwsbrieven.length > 0 && <section><h2>Vorige edities</h2>
+      <ul>{nieuwsbrieven.map(editie => <li><time datetime={editie.datum}>{datumtekst(editie.datum)}</time> · <a href={pad('nieuwsbrief/' + editie.id + '/')}>{editie.titel}</a></li>)}</ul>
+    </section>}
+  </article>
+</Site>

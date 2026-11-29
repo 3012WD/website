@@ -1,0 +1,43 @@
+---
+import {readdirSync} from 'node:fs';
+import Profielvelden from '../../components/Profielvelden.astro';
+import Site from '../../layouts/Site.astro';
+import '../../css/buurtportaal.css';
+import {pad} from '../../lib/paden';
+const logos=readdirSync('public/media').filter(naam=>/^logo-[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/.test(naam)).sort().map(naam=>'/media/'+naam);
+const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
+---
+<Site titel="Buurtportaal · 3012WD">
+<article class="breedte blok portaal" id="portaal">
+  <header><h1>Buurtportaal</h1></header>
+  <section id="aanmelden">
+    <div id="lokale-start" hidden={!lokaal}><h2>Probeer het buurtportaal</h2><p>Gebruik fictieve gegevens. Je kunt in dit tabblad als bewoner iets indienen, als redacteur beoordelen en als vereniging een profiel bijwerken.</p>
+    <div class="portaalacties" id="proefaccounts"></div></div>
+    <div id="cloud-start" hidden={lokaal}><p>Maak een buurtaccount en bevestig je e-mailadres. De redactie beoordeelt nieuwe organisatieprofielen, aanvragen om een bestaand profiel te beheren en activiteiten die bewoners indienen.</p><button type="button" id="login">Inloggen met e-mail</button> <button type="button" id="registreer">Buurtaccount maken</button>
+    {import.meta.env.PUBLIC_ONTWIKKELING === 'ja' && <p><a href={pad('buurtportaal/?oefen=1')}>Oefenen zonder account</a> met fictieve gegevens in dit tabblad.</p>}</div>
+  </section>
+  <p class="portaalmelding" id="portaalmelding" role="status"></p>
+  <section id="werkruimte" hidden>
+    <div class="portaalacties"><strong id="account"></strong><button type="button" id="afmelden">{lokaal?'Wissel van proefrol':'Uitloggen'}</button></div>
+    <div class="portaalacties"><button type="button" id="nieuwe-activiteit">Eigen activiteit indienen</button><button type="button" id="nieuw-profiel">Profiel aanvragen</button><button type="button" id="claim">Bestaand profiel beheren</button></div>
+    <form id="bijdrage" hidden>
+      <h2 id="formtitel"></h2>
+      <label data-veld="soort">Type organisatie<select name="soort"><option value="vereniging">Vereniging</option><option value="ondernemer">Ondernemer</option></select></label>
+      <label data-veld="organisatie"><span id="orglabel">Publiceren namens</span><select name="organisatie"></select></label>
+      <label data-veld="titel">Titel of naam<input name="titel" maxlength="110" required /></label>
+      <label><span id="tekstlabel">Beschrijving</span><textarea name="intro" rows="4" maxlength="2000" required></textarea></label>
+      <div class="portaalrij" data-veld="event">
+        <label>Datum<input type="date" name="datum" required /></label><label>Aanvang (optioneel)<input type="time" name="aanvang" /></label>
+        <label>Locatie<input name="locatie" maxlength="180" required /></label><label>Status<select name="status"><option value="gepland">Gepland</option><option value="verplaatst">Verplaatst</option><option value="afgelast">Afgelast</option></select></label>
+      </div>
+      <Profielvelden />
+      <label data-veld="website">Website (optioneel)<input type="url" name="website" placeholder="https://" maxlength="420" /></label>
+      <label data-veld="logo">Logo uit de webmediatheek<select name="logo"><option value="">Geen logo</option>{logos.map(p=><option value={p}>{p.split('/').pop()}</option>)}</select></label>
+      <div class="portaalacties"><button type="submit">Opslaan</button><button type="button" id="annuleer">Annuleren</button></div>
+    </form>
+    <section><h2 id="overzichtstitel">Mijn bijdragen</h2><div id="bijdragen"></div></section>
+    <p id="lokale-links" hidden={!lokaal} class="portaalacties"><a href={pad('verenigingen/?oefen=1')}>Proefverenigingen bekijken</a><a href={pad('ondernemers/?oefen=1')}>Proefondernemers bekijken</a><a href={pad('agenda/?oefen=1')}>Proefagenda bekijken</a></p>
+  </section><noscript>Schakel JavaScript in om het buurtportaal te gebruiken.</noscript>
+</article>
+<script>import '../../lib/portaal-ui.mjs';</script>
+</Site>

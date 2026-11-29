@@ -1,0 +1,11 @@
+---
+const adres = process.env.WD_REDACTIE_URL || '';
+---
+<html lang="nl-BE"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="robots" content="noindex"/><title>Pagina bewerken · 3012WD</title></head>
+<body><main><h1>Pagina bewerken</h1><a id="open" href={adres || '/beheer/werkplaats/'}>Open de bewerkstand</a></main>
+<script is:inline define:vars={{adres}}>
+const url=new URL(adres || '/beheer/werkplaats/',location.origin);
+url.searchParams.set('pagina',new URLSearchParams(location.search).get('pagina')||'/');
+document.querySelector('#open').href=url.href;
+location.replace(url.href);
+</script></body></html>

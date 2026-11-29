@@ -1,0 +1,242 @@
+[
+  {
+    "id": "albert-woutersstraat",
+    "titel": "De kapel aan de Albert Woutersstraat",
+    "alt": "Zebrapad en bomen bij de kapel aan de straatkant."
+  },
+  {
+    "id": "school-bleydenberg",
+    "titel": "School Bleydenberg",
+    "alt": "De letters BLEYDENBERGSCHOOL op de dakrand boven de bakstenen schoolgevel en de vrije oprit."
+  },
+  {
+    "id": "schorenshof",
+    "titel": "Buurtcentrum Schorenshof",
+    "alt": "Het lage buurtcentrum naast het groen tussen de appartementsgebouwen."
+  },
+  {
+    "id": "dorpscafe-binnenplaats",
+    "titel": "Op de binnenplaats van de pastorij",
+    "alt": "Bewoners bij de tafels tussen het metselwerk van de pastorij en de bijgebouwen."
+  },
+  {
+    "id": "dorpscafe-aan-tafel",
+    "titel": "Aan tafel in de pastorij",
+    "alt": "Buren aan de tafels langs de bakstenen gevel en de open deur."
+  },
+  {
+    "id": "dorpscafe-in-de-ronde",
+    "titel": "Rond de tafels op de binnenplaats",
+    "alt": "Breed zicht op bezoekers die tijdens het dorpscafé op de binnenplaats zitten."
+  },
+  {
+    "id": "dorpscafe-groene-deur",
+    "titel": "Dorpscafé bij de groene deur",
+    "alt": "Buren aan houten tafels voor het bijgebouw met de groene poort."
+  },
+  {
+    "id": "dorpscafe-ontmoeten",
+    "titel": "Ontmoeten tijdens het dorpscafé",
+    "alt": "Bezoekers staan tussen de tafels bij de doorgang in de tuinmuur."
+  },
+  {
+    "id": "dorpscafe-avond",
+    "titel": "De buitenbar bij avond",
+    "alt": "Lichtslingers boven de kleine bar tegen de pastorijgevel."
+  },
+  {
+    "id": "wilsele-bruist",
+    "titel": "Wilsele Bruist",
+    "alt": "Dorpsbewoners kijken naar een optreden op het gras tijdens het dorpsfeest."
+  },
+  {
+    "id": "kerk-zaal-pacem",
+    "titel": "Sint-Martinus en zaal Pacem",
+    "alt": "Het lage oorlogsmonument en de kerk aan de overkant van het kruispunt."
+  },
+  {
+    "id": "verkeerskruispunt",
+    "titel": "Oversteken in het dorp",
+    "alt": "Breed kruispunt met meerdere rijstroken, huizen en een oversteekplaats."
+  },
+  {
+    "id": "feest-in-den-hof-podium",
+    "titel": "Groot Feest in den Hof",
+    "alt": "Vanaf het podium kijkt een muzikant uit over het publiek in de pastorijtuin."
+  },
+  {
+    "id": "feest-in-den-hof-optreden",
+    "titel": "Publiek voor het podium",
+    "alt": "Een muzikant en het publiek tussen de kraampjes in de ommuurde tuin."
+  },
+  {
+    "id": "feest-in-den-hof-overzicht",
+    "titel": "De feesttuin van bovenaf",
+    "alt": "Tenten en bezoekers op het gras van de pastorijtuin, gezien vanaf een hoger gelegen plek."
+  },
+  {
+    "id": "hagelandpark-wedstrijd",
+    "titel": "Voetbal in het Hagelandparkje",
+    "alt": "Spelers op het gras bij een klein doel tussen de bomen."
+  },
+  {
+    "id": "hagelandpark-zijlijn",
+    "titel": "Langs de zijlijn",
+    "alt": "Vanaf de zijlijn is het voetbalveld met de grasstrook en de bomen eromheen te zien."
+  },
+  {
+    "id": "hagelandpark-doel",
+    "titel": "Voor het doel",
+    "alt": "Spelers in rode shirts voor het doel, met de kerktoren tussen de bomen."
+  },
+  {
+    "id": "hagelandpark-ploeg",
+    "titel": "Een ploeg na het toernooi",
+    "alt": "Een groep voetballers in rode shirts op het gras, als anonieme getekende figuren."
+  },
+  {
+    "id": "hagelandpark",
+    "titel": "Het Hagelandparkje",
+    "alt": "Gazon en speeltoestel tussen de parkbomen."
+  },
+  {
+    "id": "kapel",
+    "titel": "De kapel van dichtbij",
+    "alt": "Blik op de kapel naast de boom en de hagen aan de straathoek."
+  },
+  {
+    "id": "abdij-keizersberg",
+    "titel": "Abdij van Keizersberg",
+    "alt": "Een bakstenen abdijgebouw achter het gebladerte bij de oprijlaan."
+  },
+  {
+    "id": "lab-oh",
+    "titel": "School Lab’Oh",
+    "alt": "Schoolgevel en speelplaats, met kinderen op afstand."
+  },
+  {
+    "id": "open-gym",
+    "titel": "Bij de Open Gym",
+    "alt": "De bomen, het pad en de pijlers bij de onderkant van het viaduct."
+  },
+  {
+    "id": "poort-bleydenberg",
+    "titel": "De oude poort van Bleydenberg",
+    "alt": "De oude toegangspoort in de muur en de haag langs de straat."
+  },
+  {
+    "id": "wereldwinkel",
+    "titel": "De Wereldwinkel",
+    "alt": "Het hoekpand van de Wereldwinkel langs de Oude Mechelsesteenweg."
+  },
+  {
+    "id": "park-keizersberg",
+    "titel": "Het park van Keizersberg",
+    "alt": "Bomen en grasveld met zicht op het abdijgebouw aan de rand van het park."
+  },
+  {
+    "id": "petanque-pastorij",
+    "titel": "De pas aangelegde baan",
+    "alt": "De lange petanquebaan langs de tuinmuur, met een plantvak en de witte pastorij."
+  },
+  {
+    "id": "petanque-eerste-spel",
+    "titel": "De eerste partijen",
+    "alt": "Spelers staan aan weerszijden van de nieuwe grindbaan in de tuin."
+  },
+  {
+    "id": "petanque-plantvak",
+    "titel": "Langs het nieuwe plantvak",
+    "alt": "Het tegelpad en de jonge aanplant aan de kop van de petanquebaan."
+  },
+  {
+    "id": "pastorijmuur",
+    "titel": "Pastorijmuur en kerktoren",
+    "alt": "Vanaf de straat zijn de witte pastorij en de toren boven de lange bakstenen muur te zien."
+  },
+  {
+    "id": "debat-2018-panel",
+    "titel": "Dorpsdebat 2018",
+    "alt": "Het panel op het podium achter de verschillende statafels."
+  },
+  {
+    "id": "debat-2018-zaal",
+    "titel": "De zaal tijdens het dorpsdebat",
+    "alt": "Rijen aanwezigen bij het debat, gezien van voren in de zaal."
+  },
+  {
+    "id": "scoutslokalen",
+    "titel": "De scoutslokalen",
+    "alt": "De trappen en de doorgang naar de lokalen tussen het groen."
+  },
+  {
+    "id": "sportschuur",
+    "titel": "De Sportschuur",
+    "alt": "De toegangsweg en het sportgebouw aan de rand van het groen."
+  },
+  {
+    "id": "vaart-oevers",
+    "titel": "Langs de Vaart",
+    "alt": "Schepen aan de kade en het pad op de overliggende oever."
+  },
+  {
+    "id": "vaart-onder-viaduct",
+    "titel": "De Vaart onder het viaduct",
+    "alt": "De rechte waterweg tussen de brugpijlers met een hek langs de oever."
+  },
+  {
+    "id": "kolonel-begaultlaan",
+    "titel": "Kolonel Begaultlaan",
+    "alt": "De brede straat en de industriebebouwing aan de kant van de Vaart."
+  },
+  {
+    "id": "verbeeckplein-speelplek",
+    "titel": "Spelen op het René Verbeeckplein",
+    "alt": "Glijbaan en natuurlijke speelelementen op de helling van het plein."
+  },
+  {
+    "id": "bellefroid-bloemen",
+    "titel": "Bloemen langs het pad",
+    "alt": "Bloemen in het gras bij de houten paal en de begroeiing aan de vijvers."
+  },
+  {
+    "id": "bellefroid-boomstammen",
+    "titel": "Aan de waterkant",
+    "alt": "Stukken boomstam op de oever bij het open water."
+  },
+  {
+    "id": "bellefroid-bank",
+    "titel": "Bij de bank aan de vijver",
+    "alt": "Een bank langs de bomen en het water aan het einde van het pad."
+  },
+  {
+    "id": "bellefroid-avond",
+    "titel": "Avond aan Bellefroid",
+    "alt": "Roze avondlicht achter de bomen en takken op het water."
+  },
+  {
+    "id": "bellefroid-herfstoever",
+    "titel": "Herfst aan de vijver",
+    "alt": "Een rustige plek op de oever met bankjes onder de overhangende takken."
+  },
+  {
+    "id": "bellefroid-riet",
+    "titel": "Langs het riet",
+    "alt": "Riet aan de waterkant met de beboste oever aan de overzijde."
+  },
+  {
+    "id": "bellefroid-zitplek",
+    "titel": "Een zitplek bij het water",
+    "alt": "Een tafel onder de bomen met blik over de vijver."
+  },
+  {
+    "id": "bellefroid-tegenlicht",
+    "titel": "De lage zon boven de vijver",
+    "alt": "Tegenlicht op het water achter een kleine boom langs de oever."
+  },
+  {
+    "id": "bellefroid-hond",
+    "titel": "Bij het ondiepe water",
+    "alt": "Een hond staat tussen het riet in het ondiepe water bij de oever."
+  }
+]

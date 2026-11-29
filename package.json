@@ -1,0 +1,28 @@
+{
+  "name": "3012wd-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/lokaal.mjs",
+    "build": "astro build && node scripts/bouw-redactie.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "pretest": "node scripts/beeldtaal/bestandsgegevens.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node scripts/lokaal.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "jose": "^6.2.18",
+    "linkedom": "^0.18.15",
+    "markdown-it": "15.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "libsodium-wrappers": "^0.8.4",
+    "playwright": "1.65.1",
+    "wrangler": "^4.169.1"
+  }
+}

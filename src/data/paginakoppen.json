@@ -1,0 +1,331 @@
+{
+  "/dorp/": "abdij-keizersberg",
+  "/agenda/": "feest-in-den-hof-optreden",
+  "/buurtbijdrage/": "hagelandpark-ploeg",
+  "/buurtportaal/": {
+    "bestand": "illustraties/archief/account.webp",
+    "alt": "Op een laptop wordt een digitaal bewonersformulier ingevuld."
+  },
+  "/dossiers/": "vaart-oevers",
+  "/fotoalbums/": "feest-in-den-hof-podium",
+  "/lid-worden/": "dorpscafe-ontmoeten",
+  "/nieuwsbrief/": {
+    "bestand": "illustraties/kaarten/nieuwsbrief.webp",
+    "alt": "Een nieuwsbrief in de maak aan een schrijftafel."
+  },
+  "/ondernemers/": {
+    "bestand": "illustraties/kaarten/handel.webp",
+    "alt": "Een fietsenmaker werkt aan een wiel in het atelier."
+  },
+  "/opnamen/": {
+    "bestand": "illustraties/archief/microfoons.webp",
+    "alt": "Twee tafelmicrofoons staan klaar in een debatzaal."
+  },
+  "/privacy/": {
+    "bestand": "illustraties/archief/privacy.webp",
+    "alt": "Een afsluitbare lade voor persoonlijke papieren en een envelop op een schrijftafel."
+  },
+  "/verenigingen/": {
+    "bestand": "illustraties/kaarten/verenigingen.webp",
+    "alt": "Koperblazers en een klarinettist spelen samen tijdens een repetitie."
+  },
+  "/vragen/": {
+    "bestand": "illustraties/archief/vraag.webp",
+    "alt": "Twee buren spreken elkaar aan bij een open tuinpoort."
+  },
+  "/vrijwilliger/": {
+    "bestand": "illustraties/archief/vrijwilliger.webp",
+    "alt": "Vrijwilligers zetten een klaptafel en stoelen klaar op het gras."
+  },
+  "/werkgroepen/": "dorpscafe-in-de-ronde",
+  "/dorp/3012wd/": "wilsele-bruist",
+  "/dorp/3012wd/contact/": "dorpscafe-groene-deur",
+  "/dorp/3012wd/nieuwsbrief/": {
+    "bestand": "illustraties/archief/postbus.webp",
+    "alt": "Een buurtbrief gaat door de brievenbus van een voordeur."
+  },
+  "/dorp/3012wd/ontstaan-visie/": "pastorijmuur",
+  "/dorp/activiteiten/": "feest-in-den-hof-overzicht",
+  "/dorp/activiteiten/buurtmoestuin/": {
+    "bestand": "illustraties/moestuin-pastorij.webp",
+    "alt": "Groentebedden in de ommuurde pastorijtuin met het kerkkoor op de achtergrond."
+  },
+  "/dorp/activiteiten/fotos/": "petanque-eerste-spel",
+  "/dorp/activiteiten/petanque/": {
+    "bestand": "media/petanque-pastorijtuin.webp",
+    "alt": "Buurtbewoners spelen petanque langs de tuinmuur."
+  },
+  "/dorp/in-ons-dorp/": "park-keizersberg",
+  "/dorp/in-ons-dorp/accommodaties/": "sportschuur",
+  "/dorp/in-ons-dorp/verenigingen/": "hagelandpark-wedstrijd",
+  "/dorp/werkgroepen/": "dorpscafe-binnenplaats",
+  "/dorp/werkgroepen/wd-algemeen/": {
+    "bestand": "illustraties/kaarten/algemeen.webp",
+    "alt": "Bewoners bespreken een stratenplan rond een tafel."
+  },
+  "/dorp/werkgroepen/wd-milieu/": "bellefroid-herfstoever",
+  "/dorp/werkgroepen/wd-sociaal/": "dorpscafe-avond",
+  "/dorp/werkgroepen/wd-ruimte/": {
+    "bestand": "illustraties/ruimte-voorstel.webp",
+    "alt": "Getekend voorstel voor een buurtcentrum met een plein."
+  },
+  "/dorp/werkgroepen/vzw-3012wd/": {
+    "bestand": "illustraties/archief/oprichting.webp",
+    "alt": "Bewoners rond een open notulenboek bij een oprichtingsvergadering."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/": "debat-2018-panel",
+  "/dorp/werkgroepen/verkiezingen-2024/": {
+    "bestand": "illustraties/archief/stembus.webp",
+    "alt": "Een gevouwen stembiljet verdwijnt in een stembus."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/0-publieksvragen/": "debat-2018-zaal",
+  "/dorp/werkgroepen/verkiezingen-2018/1-buurtcentrum/": {
+    "bestand": "media/dorpscafe-samen.webp",
+    "alt": "Ontmoetingsruimte in de vernieuwde pastorij."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/2-pleintjes/": "hagelandpark",
+  "/dorp/werkgroepen/verkiezingen-2018/3-vergaderruimte/": {
+    "bestand": "media/dorpscafe-lange-tafel.webp",
+    "alt": "De lange vergadertafel in de vernieuwde pastorij."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/4-jongeren/": "hagelandpark-doel",
+  "/dorp/werkgroepen/verkiezingen-2018/5-scholen/": "lab-oh",
+  "/dorp/werkgroepen/verkiezingen-2018/6-handel/": {
+    "bestand": "illustraties/archief/kleinhandel.webp",
+    "alt": "Boodschappen op de toonbank van een kleine buurtwinkel."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/7-van-eyck-site/": {
+    "bestand": "illustraties/archief/herbestemming.webp",
+    "alt": "Een maquette op een ontwerptafel verkent mogelijke nieuwe functies van een industriesite."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/8-woonvormen/": {
+    "bestand": "illustraties/archief/woonerf.webp",
+    "alt": "Buren ontmoeten elkaar naast de gedeelde tuin van een woonerf."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/9-zorgzaam-wd/": "dorpscafe-aan-tafel",
+  "/dorp/werkgroepen/verkiezingen-2018/10-schorenshof/": {
+    "bestand": "illustraties/schorenshof-lucht.webp",
+    "alt": "De gebouwen en groene strook van Schorenshof in bovenaanzicht."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/11-mobiliteit/": "verkeerskruispunt",
+  "/dorp/werkgroepen/verkiezingen-2018/12-verbinding/": "vaart-onder-viaduct",
+  "/dorp/werkgroepen/verkiezingen-2018/13-participatie/": {
+    "bestand": "illustraties/archief/inspraak.webp",
+    "alt": "Bewoners wijzen plekken aan op een plan tijdens een inspraakmoment."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/14-wd-in-leuven/": {
+    "bestand": "illustraties/koppen/kerk.webp",
+    "alt": "De bakstenen Sint-Martinuskerk in Wilsele-Dorp."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/15-overkapping-ring/": {
+    "bestand": "illustraties/archief/overkapping.webp",
+    "alt": "Ontwerpmaquette van een verdiepte weg met een groene overkapping."
+  },
+  "/dorp/werkgroepen/verkiezingen-2018/16-vaartzone/": "kolonel-begaultlaan",
+  "/dorp/werkgroepen/verkiezingen-2018/17-groene-rand/": "bellefroid-riet",
+  "/dorp/werkgroepen/wd-milieu/autodelen/": {
+    "bestand": "illustraties/archief/autodelen.webp",
+    "alt": "Een gedeelde elektrische auto aan een laadpunt."
+  },
+  "/dorp/werkgroepen/wd-milieu/geluidsoverlast/": {
+    "bestand": "illustraties/koppen/viaduct.webp",
+    "alt": "Het E314-viaduct over de Vaart in Wilsele-Dorp."
+  },
+  "/dorp/werkgroepen/wd-milieu/mobiliteit/": "albert-woutersstraat",
+  "/dorp/werkgroepen/wd-milieu/transitie/": {
+    "bestand": "illustraties/archief/hergebruik.webp",
+    "alt": "Een kapot huishoudapparaat wordt weer in elkaar gezet in een repaircafé."
+  },
+  "/dorp/werkgroepen/wd-milieu/verslagen/": "bellefroid-boomstammen",
+  "/dorp/werkgroepen/wd-milieu/vijvers-van-bellefroid/": {
+    "bestand": "illustraties/koppen/vijver.webp",
+    "alt": "De beboste oever van de vijvers van Bellefroid."
+  },
+  "/dorp/werkgroepen/wd-milieu/voedselbos/": {
+    "bestand": "illustraties/voedselbos-moerbei.webp",
+    "alt": "Een moerbeitak met rijpende vruchten."
+  },
+  "/dorp/werkgroepen/wd-ruimte/kolonel-begaultlaan/": {
+    "bestand": "illustraties/koppen/vaart.webp",
+    "alt": "De Marie-Thumassite en de kade langs de Vaart."
+  },
+  "/stukken/bellefroid-nieuwsbrief-1/": {
+    "bestand": "illustraties/archief/bever.webp",
+    "alt": "Een bever en een aangeknaagde tak in het water."
+  },
+  "/stukken/bellefroid-nieuwsbrief-2/": {
+    "bestand": "illustraties/archief/vleermuis.webp",
+    "alt": "Een vleermuis in de schemering boven open water."
+  },
+  "/stukken/bellefroid-vijverdromen/": "bellefroid-hond",
+  "/stukken/infosessie-autodelen-2018/": {
+    "bestand": "illustraties/archief/deelauto-reserveren.webp",
+    "alt": "Een autosleutel wordt doorgegeven naast een gedeelde agenda."
+  },
+  "/stukken/statuten-2018/": {
+    "bestand": "illustraties/archief/statuten.webp",
+    "alt": "Een opengeslagen akte met een vulpen op de rand van de tafel."
+  },
+  "/stukken/suggesties-wilsele-dorp/": "verbeeckplein-speelplek",
+  "/stukken/alternatief-budget-2018/": {
+    "bestand": "illustraties/archief/begroting.webp",
+    "alt": "Een mechanische rekenmachine naast een gemeentelijk kasboek."
+  },
+  "/stukken/voorwoord-open-vld-2018/": {
+    "bestand": "illustraties/archief/enquete.webp",
+    "alt": "Anonieme vragenlijsten worden op een tafel gesorteerd."
+  },
+  "/stukken/publieksvragen-groen-2018/": {
+    "bestand": "illustraties/archief/toegankelijk-voetpad.webp",
+    "alt": "Een rolstoel en een rollator bij een verlaagde stoeprand aan een zebrapad."
+  },
+  "/stukken/publieksvragen-n-va-2018/": {
+    "bestand": "illustraties/archief/schoolroute.webp",
+    "alt": "Leerlingen en een begeleider fietsen met boekentassen op weg naar school."
+  },
+  "/stukken/aanvullende-vragen-2012/": {
+    "bestand": "illustraties/archief/hand-in-zaal.webp",
+    "alt": "Een aanwezige steekt een hand op in een debatzaal."
+  },
+  "/stukken/vragen-en-antwoorden-2018/": {
+    "bestand": "illustraties/archief/vragenbundel.webp",
+    "alt": "Antwoordbladen en onderwerpstabs bij een bundel debatvragen."
+  },
+  "/stukken/visienota-cd-v-2024/": "petanque-pastorij",
+  "/stukken/visienota-groen-2024/": "poort-bleydenberg",
+  "/stukken/visienota-n-va-2024/": {
+    "bestand": "illustraties/archief/dorpsplein.webp",
+    "alt": "Een bank en wandelaars onder een boom op een plein."
+  },
+  "/stukken/visienota-pvda-2024/": {
+    "bestand": "illustraties/archief/wijkzorg.webp",
+    "alt": "Een zorgverlener neemt een bloeddrukmeting aan tafel."
+  },
+  "/stukken/visienota-vlaams-belang-2024/": "bellefroid-bank",
+  "/stukken/visienota-volt-2024/": "bellefroid-bloemen",
+  "/stukken/visienota-vooruit-2024/": "hagelandpark-zijlijn",
+  "/stukken/verslag-20130508/": {
+    "bestand": "illustraties/archief/filmavond.webp",
+    "alt": "Een filmprojector werpt licht over de stoelen van een verduisterde zaal."
+  },
+  "/stukken/verslag-20140424/": {
+    "bestand": "illustraties/archief/warmtecamera.webp",
+    "alt": "Een warmtebeeldcamera onderzoekt het warmteverlies aan een raamkozijn."
+  },
+  "/stukken/verslag-20140904/": {
+    "bestand": "illustraties/archief/notenbomen.webp",
+    "alt": "Een jonge notenboom met blote wortels wordt in een plantgat gezet."
+  },
+  "/stukken/verslag-20141104/": {
+    "bestand": "illustraties/archief/buurtmaaltijd.webp",
+    "alt": "Buren geven schalen met groenten door aan een lange tafel."
+  },
+  "/stukken/verslag-20150107/": {
+    "bestand": "illustraties/archief/appelsap.webp",
+    "alt": "Een fruitpers perst appels uit tot vers sap."
+  },
+  "/stukken/verslag-20150225/": {
+    "bestand": "illustraties/archief/energiemeter.webp",
+    "alt": "Een tussenstekker meet het elektriciteitsverbruik van een lamp."
+  },
+  "/stukken/verslag-20150401/": {
+    "bestand": "illustraties/archief/zaadballen.webp",
+    "alt": "Handen mengen klei, aarde en kleine zaden tot zaadballen."
+  },
+  "/stukken/verslag-20150617/": {
+    "bestand": "illustraties/archief/insectenhotels.webp",
+    "alt": "Losse rietstengels en geboorde houten blokken worden een insectenhotel."
+  },
+  "/stukken/verslag-20150909/": {
+    "bestand": "illustraties/archief/fietsherstelling.webp",
+    "alt": "Een vrijwilliger herstelt een achterwiel in een montagestandaard."
+  },
+  "/stukken/verslag-20160204/": {
+    "bestand": "illustraties/archief/houtsnipperpad.webp",
+    "alt": "Loopschoenen op een zacht pad van houtsnippers, zoals bij een Finse piste."
+  },
+  "/stukken/verslag-20160323/": {
+    "bestand": "illustraties/archief/bushalte.webp",
+    "alt": "Een bus nadert een wachtbank en haltepaal."
+  },
+  "/stukken/verslag-20160523/": {
+    "bestand": "illustraties/archief/verkeerstelling.webp",
+    "alt": "Een fiets kruist twee meetslangen van een verkeerstelling."
+  },
+  "/stukken/verslag-20160905/": {
+    "bestand": "illustraties/archief/walnootoogst.webp",
+    "alt": "Open walnoten met notenolie en een kop notenthee."
+  },
+  "/stukken/verslag-20161107/": {
+    "bestand": "illustraties/archief/geluidsscherm.webp",
+    "alt": "Een geluidsscherm scheidt een snelweg van de tuinen achter de weg."
+  },
+  "/stukken/verslag-20161206/": {
+    "bestand": "illustraties/archief/nieuwjaarskaart.webp",
+    "alt": "Handgetekende nieuwjaarskaarten en enveloppen liggen klaar op een werktafel."
+  },
+  "/stukken/verslag-20170125/": {
+    "bestand": "illustraties/archief/energiecoach.webp",
+    "alt": "Handen brengen tochtwerende kierdichting aan bij een houten raam."
+  },
+  "/stukken/verslag-20170322/": {
+    "bestand": "illustraties/archief/isolatie.webp",
+    "alt": "Een isolatiedeken wordt tussen twee houten dakspanten geplaatst."
+  },
+  "/stukken/verslag-20170510/": {
+    "bestand": "illustraties/archief/brugvoeg.webp",
+    "alt": "Een wiel passeert de elastische voeg in het wegdek van een brug."
+  },
+  "/stukken/verslag-20170621/": {
+    "bestand": "illustraties/archief/petitie.webp",
+    "alt": "Verschillende handen geven een petitie op een klembord door."
+  },
+  "/stukken/verslag-20170906/": {
+    "bestand": "illustraties/archief/wintersnoei.webp",
+    "alt": "Een tuinhandschoen en een snoeischaar bij een kale tak van een fruitboom."
+  },
+  "/stukken/verslag-20180110/": {
+    "bestand": "illustraties/archief/fietspad.webp",
+    "alt": "Een fietser wacht bij de witte fietsmarkering op het wegdek."
+  },
+  "/stukken/verslag-20180207/": {
+    "bestand": "illustraties/archief/fijnstofmeter.webp",
+    "alt": "Een fijnstofmeter in een regenbestendige behuizing hangt aan een gevel."
+  },
+  "/stukken/verslag-20180328/": {
+    "bestand": "illustraties/archief/zonnepanelen.webp",
+    "alt": "Zonnepanelen op een laag dak met de schaduwen van wintertakken."
+  },
+  "/stukken/verslag-20180509/": {
+    "bestand": "illustraties/archief/nachtgeluid.webp",
+    "alt": "Een geluidsmeter bij een open raam tijdens de nacht."
+  },
+  "/stukken/verslag-20180703/": {
+    "bestand": "illustraties/archief/verkeersmeting.webp",
+    "alt": "Een bewoner telt het passerende verkeer aan de kant van de straat."
+  },
+  "/stukken/verslag-20180912/": {
+    "bestand": "illustraties/archief/havenwerk.webp",
+    "alt": "Een afgemeerd vrachtschip met trossen, staalkabel en een bolder bij de overslagkade."
+  },
+  "/stukken/verslag-20181017/": {
+    "bestand": "illustraties/archief/deelwagenavond.webp",
+    "alt": "Twee bewoners bespreken het gebruik van een gedeelde auto bij het geopende portier."
+  },
+  "/stukken/verslag-20190429/": {
+    "bestand": "illustraties/archief/plantenruil.webp",
+    "alt": "Een zaailing wisselt van handen bij potjes op een plantenruiltafel."
+  },
+  "/stukken/verslag-20210303/": {
+    "bestand": "illustraties/archief/voedselbosontwerp.webp",
+    "alt": "Ontwerpschets met plantvakken en schaalboompjes op een werktafel."
+  },
+  "/stukken/verslag-20210421/": {
+    "bestand": "illustraties/archief/opruimactie.webp",
+    "alt": "Een grijper vist een leeg blikje uit het riet langs de vijver."
+  },
+  "/stukken/verslag-20210602/": {
+    "bestand": "illustraties/archief/tuinsafari.webp",
+    "alt": "Een veldloep vergroot een lieveheersbeestje tussen de bladnerven."
+  }
+}

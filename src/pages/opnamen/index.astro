@@ -1,0 +1,78 @@
+---
+import Site from '../../layouts/Site.astro';
+import { pad } from '../../lib/paden';
+const jaren = [
+  { jaar: 2012, datum: '23 mei', delen: ['1 uur en 15 minuten', '27 minuten'] },
+  { jaar: 2018, datum: '6 september', delen: ['1 uur en 23 minuten', '48 minuten'] },
+];
+---
+
+<Site titel="Opnamen van de dorpsdebatten · 3012WD">
+  <article class="breedte binnenpagina leespagina">
+    <p>
+      <a href={pad('dorp/werkgroepen/wd-algemeen/')}>WD Algemeen</a>
+    </p>
+    <h1>Opnamen van de dorpsdebatten</h1>
+    {jaren.map((opname) => (
+      <section>
+        <h2>
+          Politiek debat · {opname.datum} {opname.jaar}
+        </h2>
+        {opname.delen.map((duur, i) => {
+          const url = pad('opnamen/debat-' + opname.jaar + '-deel-' + (i + 1) + '.mp3');
+          return (
+            <div class="debatdeel">
+              <h3>Deel {i + 1}</h3>
+              <p>{duur}</p>
+              <audio
+                preload="none"
+                controls
+                aria-label={'Debat ' + opname.jaar + ' deel ' + (i + 1)}
+                src={url}
+              ></audio>
+              <p>
+                <a href={url} download>
+                  Geluidsopname downloaden (mp3)
+                </a>
+              </p>
+            </div>
+          );
+        })}
+        {opname.jaar === 2012 ? (
+          <ul>
+            <li>
+              <a href={pad('stukken/aanvullende-vragen-2012/')}>Aanvullende vragen</a>
+            </li>
+            <li>
+              <a href={pad('stukken/suggesties-wilsele-dorp/')}>Suggesties voor Wilsele-Dorp</a>
+            </li>
+          </ul>
+        ) : (
+          <p>
+            <a href={pad('dorp/werkgroepen/verkiezingen-2018/')}>Video, vragen en partijstandpunten van 2018</a>
+          </p>
+        )}
+      </section>
+    ))}
+    <section>
+      <h2>Politiek debat · 9 september 2024</h2>
+      <p>
+        <a href={pad('dorp/werkgroepen/verkiezingen-2024/')}>Bekijk het debat en lees de zeven visienota’s</a>.
+      </p>
+    </section>
+  </article>
+</Site>
+<style>
+  .debatdeel {
+    margin: 1.2rem 0;
+  }
+  .debatdeel h3 {
+    margin: 0;
+  }
+  .debatdeel p {
+    margin: 0.3rem 0;
+  }
+  .debatdeel audio {
+    width: min(100%, 34rem);
+  }
+</style>

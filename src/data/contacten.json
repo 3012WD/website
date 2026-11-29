@@ -1,0 +1,22 @@
+{
+  "milieu": {
+    "naam": "Herman Van Driessche",
+    "mail": "herman.van.driessche@skynet.be"
+  },
+  "ruimte": {
+    "naam": "Gerrit Verbeeck",
+    "mail": "gerrit.verbeeck@icloud.com"
+  },
+  "sociaal": {
+    "naam": "Raf Loyens",
+    "mail": "rafloyens@gmail.com"
+  },
+  "algemeen": {
+    "naam": "Kris Bormans",
+    "mail": "kris.bormans@telenet.be"
+  },
+  "vzw": {
+    "naam": "Kris Bormans",
+    "mail": "kris.bormans@telenet.be"
+  }
+}

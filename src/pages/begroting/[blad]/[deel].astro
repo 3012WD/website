@@ -1,0 +1,68 @@
+---
+import Site from '../../../layouts/Site.astro';
+import { pad } from '../../../lib/paden';
+import { budgetdelen, begrotingsgegevens, begrotingsalt } from '../../../lib/begrotingsbeeld.mjs';
+import '../../../css/dorpsarchief.css';
+export function getStaticPaths() {
+  const bestanden = import.meta.glob('../../../data/begroting/*.json', { eager: true, import: 'default' });
+  return budgetdelen(bestanden).map(deel => ({ params:{ blad:deel.blad, deel:String(deel.deel) }, props:deel }));
+}
+const { titel, blad, deel, delen, start, rijen } = Astro.props;
+const beeldpad = 'illustraties/begroting/' + blad + '/' + deel;
+const grafiek = { bestand:beeldpad+'.svg', mobiel:beeldpad+'-mobiel.svg', alt:begrotingsalt(begrotingsgegevens(Astro.props)), grafiek:true };
+---
+
+<Site kopbeeld={grafiek} titel={titel + ' · Alternatief budget Leuven 2018 · 3012WD'}>
+  <article class="dorpsindex">
+    <p>
+      <a href={pad('stukken/alternatief-budget-2018/')}>Alternatief budget Leuven 2018</a>
+    </p>
+    <h1>{titel}</h1>
+    <p>
+      Rijen {start} tot {start + rijen.length - 1} · Deel {deel} van {delen}
+    </p>
+    <p>
+      <a href={pad('documenten/begroting-2018/' + blad + '.csv')} download>
+        Volledig werkblad als CSV
+      </a>
+    </p>
+    <div class="begrotingstabel" tabindex="0" role="region" aria-label={titel}>
+      <table>
+        <caption>{`Werkblad ${titel} van het voorstel van Open Vld uit 2018`}</caption>
+        <tbody>
+          {rijen.map((rij, i) => (
+            <tr>
+              <th scope="row">{start + i}</th>
+              {rij.map((cel) => (
+                <td>{cel}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <nav class="dorpskruimels" aria-label="Bladeren door de tabel">
+      {deel > 1 && <a href={pad('begroting/' + blad + '/' + (deel - 1) + '/')}>← Vorige rijen</a>}
+      {deel < delen && <a href={pad('begroting/' + blad + '/' + (deel + 1) + '/')}>Volgende rijen →</a>}
+    </nav>
+  </article>
+</Site>
+<style>
+  .begrotingstabel {
+    max-width: 100%;
+    overflow: auto;
+    margin-block: 1.3rem;
+  }
+  .begrotingstabel th,
+  .begrotingstabel td {
+    padding: 0.28rem 0.5rem;
+    border-bottom: 1px solid currentColor;
+    text-align: left;
+    max-width: 34rem;
+  }
+  .begrotingstabel caption {
+    text-align: start;
+    font-weight: 650;
+    margin: 0.5rem 0;
+  }
+</style>

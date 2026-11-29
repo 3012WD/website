@@ -1,0 +1,38 @@
+---
+import Site from '../../layouts/Site.astro';
+import { dorpspaginas, deelgroepen, dorpspad, groepVan } from '../../lib/dorp';
+import '../../css/dorpsarchief.css';
+---
+<Site titel="Inhoud van de website · 3012WD">
+  <div class="dorpsindex">
+    <h1>Inhoud van de website</h1>
+    <form role="search" class="dorpszoeken">
+      <label for="zoek-pagina">Zoek een pagina</label>
+      <input id="zoek-pagina" type="search" placeholder="Bijvoorbeeld voedselbos of verkiezingen" />
+    </form>
+    <p id="zoekstand" aria-live="polite"></p>
+    <div class="dorpsgroepen">
+      {deelgroepen.map((groep) => <section data-groep><h2>{groep.titel}</h2><ul>
+        {dorpspaginas.filter((pagina) => groepVan(pagina.oudpad) === groep).map((pagina) => <li data-pagina={pagina.titel + ' ' + pagina.oudpad}><a href={dorpspad(pagina.oudpad)}>{pagina.titel}</a></li>)}
+      </ul></section>)}
+    </div>
+  </div>
+</Site>
+<script>
+  const normaliseer = (tekst: string) => tekst.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('nl-BE');
+  const zoek = document.querySelector<HTMLInputElement>('#zoek-pagina')!;
+  zoek.form?.addEventListener('submit', (event) => event.preventDefault());
+  zoek.addEventListener('input', () => {
+    const termen = normaliseer(zoek.value.trim()).split(/\s+/);
+    let aantal = 0;
+    for (const regel of document.querySelectorAll<HTMLElement>('[data-pagina]')) {
+      regel.hidden = !termen.every((term) => normaliseer(regel.dataset.pagina!).includes(term));
+      if (!regel.hidden) aantal++;
+    }
+    document.querySelectorAll<HTMLElement>('[data-groep]').forEach((groep) => {
+      groep.hidden = !groep.querySelector('li:not([hidden])');
+    });
+    const stand = aantal === 1 ? '1 pagina gevonden.' : aantal + ' pagina’s gevonden.';
+    document.querySelector('#zoekstand')!.textContent = zoek.value ? stand : '';
+  });
+</script>

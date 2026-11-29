@@ -1,0 +1,12 @@
+---
+import { pad, paginapad, datumtekst } from '../lib/paden';
+const { pagina, uitsnede = 'breed', variant = '' } = Astro.props;
+---
+<article class:list={['kaart', variant, uitsnede]}>
+  {pagina.beeld && <img src={pad(pagina.beeld.bestand)} alt={pagina.beeld.alt} loading="lazy" width="540" height="210" />}
+  <div class="kaarttekst">
+    <p class="metatekst">{pagina.soort === 'activiteit' ? datumtekst(pagina.datum) : pagina.status ?? pagina.thema}</p>
+    <h3><a href={paginapad(pagina)}>{pagina.titel}</a></h3>
+    <p>{pagina.intro}</p>
+  </div>
+</article>

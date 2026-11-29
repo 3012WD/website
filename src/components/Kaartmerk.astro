@@ -1,0 +1,5 @@
+---
+import { pad } from '../lib/paden';
+const { klein = false } = Astro.props;
+---
+<img class:list={['kaartmerk',{klein}]} src={pad('identiteit/kaartmerk.svg')} width="50" height="75" alt="" />

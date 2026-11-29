@@ -1,0 +1,21 @@
+---
+import { dorpspaginas, dorpspad } from '../lib/dorp';
+import { vind } from '../lib/inhoud';
+import { pad } from '../lib/paden';
+import Kaart from './Kaart.astro';
+import Icoon from './Icoon.astro';
+const {keuze, variant=''}=Astro.props;
+const lokaal=keuze.soort==='dorpspagina';
+const pagina=lokaal?dorpspaginas.find(p=>p.oudpad.slice(1).replaceAll('/','-')===keuze.pagina):vind(keuze.soort,keuze.pagina);
+if(!pagina) throw new Error('Onbekende dorpspagina in de startpagina: '+keuze.pagina);
+const beelden:Record<string,[string,string,string]> = {
+  'werkgroepen-wd-milieu-voedselbos':['voedselbos-moerbei','WD Milieu','Aan het René Verbeeckplein groeien moerbeien, bramen en eetbare kruiden. Ontdek wat je er kunt plukken en hoe buurtbewoners voor het voedselbos zorgen.'],
+  'werkgroepen-wd-milieu-vijvers-van-bellefroid':['bellefroid-lucht','WD Milieu','Hoe krijgen natuur en buurtbewoners een plek aan de vijvers? Volg de inzet van WD Milieu, de geschiedenis van het gebied en de plannen voor de oevers.'],
+  'activiteiten-buurtmoestuin':['moestuin-pastorij','Activiteiten','In de ommuurde tuin van de pastorij komen buren samen om te tuinieren. Ontdek de buurtmoestuin en hoe je kunt meedoen.']
+};
+const [beeld,rubriek,tekst]=beelden[keuze.pagina]??['','Ons dorp',''];
+---
+{lokaal ? <a href={dorpspad(pagina.oudpad)} class:list={['dorpskaart',keuze.uitsnede,variant]}>
+  {beeld && <img loading="lazy" width="630" height="440" src={pad('illustraties/'+beeld+'.webp')} alt=""/>}
+  <div><small>{rubriek}</small><h3>{pagina.titel}<Icoon naam="schuin" maat={19}/></h3>{tekst && <p>{tekst}</p>}</div>
+</a> : !pagina.oefening && <Kaart pagina={pagina} uitsnede={keuze.uitsnede} variant={variant}/>}

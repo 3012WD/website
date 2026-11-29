@@ -1,0 +1,42 @@
+---
+const {stand='verborgen'}=Astro.props;
+---
+{stand!=='verborgen' && <section class="breedte blok logos" data-logo-stand={stand} hidden>
+  <div class="logokop"><h2>Ondernemers uit de buurt</h2><button type="button" class="logokeuze" hidden>Pauzeer beweging</button></div>
+  <div class="logovenster"><ul class="logolijst"></ul></div>
+</section>}
+<style>
+.logos[hidden],.logos button[hidden]{display:none}
+.logokop{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.logovenster{overflow:auto}
+.logolijst{display:flex;align-items:center;gap:2rem;list-style:none;padding:.5rem;margin:0}
+.logolijst :global(li){flex:none}.logolijst :global(img){width:7rem;height:4rem;object-fit:contain}
+.logokeuze{font:inherit;color:inherit;border:1px solid currentColor;border-radius:2rem;background:transparent;padding:.4rem .8rem;cursor:pointer}
+</style>
+<script>
+ import {leesPubliekeGids,portaalPad} from '../lib/portaal-publiek.mjs';
+ for(const blok of document.querySelectorAll<HTMLElement>('[data-logo-stand]')){
+   try {
+     const bedrijven=(await leesPubliekeGids('ondernemer')).filter(b=>b.logo);
+     if(!bedrijven.length)continue;
+     const lijst=blok.querySelector('ul')!, venster=blok.querySelector<HTMLElement>('.logovenster')!, knop=blok.querySelector('button')!;
+     for(const b of bedrijven){const li=document.createElement('li'), a=document.createElement('a'), img=document.createElement('img');img.src=portaalPad(b.logo);img.alt=b.titel;img.loading='lazy';a.href=b.url;a.append(img);li.append(a);lijst.append(li);}
+     blok.hidden=false;
+     if(blok.dataset.logoStand!=='bewegend')continue;
+     const rustig=matchMedia('(prefers-reduced-motion: reduce)');
+     let gepauzeerd=rustig.matches, tijd=0, positie=0, frame=0;
+     function beweeg(nu:number){
+       if(!tijd)tijd=nu;
+       const eind=venster.scrollWidth-venster.clientWidth;
+       if(eind>0 && !document.hidden && !venster.matches(':hover,:focus-within')){
+         positie=(positie+Math.min(50,nu-tijd)*.018)%(eind+1);venster.scrollLeft=positie;
+       }
+       tijd=nu;frame=requestAnimationFrame(beweeg);
+     }
+     function stelIn(){cancelAnimationFrame(frame);tijd=0;knop.hidden=venster.scrollWidth<=venster.clientWidth;knop.textContent=gepauzeerd?'Beweging starten':'Pauzeer beweging';if(!knop.hidden && !gepauzeerd)frame=requestAnimationFrame(beweeg);}
+     knop.onclick=()=>{gepauzeerd=!gepauzeerd;positie=venster.scrollLeft;stelIn();};
+     rustig.addEventListener('change',()=>{gepauzeerd=rustig.matches;stelIn();});
+     new ResizeObserver(stelIn).observe(venster);stelIn();
+   } catch { /* De overige site blijft leesbaar als de gids tijdelijk onbereikbaar is. */ }
+ }
+</script>

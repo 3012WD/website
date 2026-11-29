@@ -1,0 +1,95 @@
+---
+import '../css/site.css';
+import '../css/dorpssite.css';
+import Kaartmerk from '../components/Kaartmerk.astro';
+import Icoon from '../components/Icoon.astro';
+import Paginabeeld from '../components/Paginabeeld.astro';
+import { dorpsbeeld } from '../lib/dorpsbeelden';
+import { pad } from '../lib/paden';
+const { titel = '3012WD · Wilsele-Dorp', startpagina = false, kopbeeld, volledigBeeld } = Astro.props;
+const route = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+import MenuKeuze from '../components/MenuKeuze.astro';
+import { werkgroepen, dossiers, verkiezingen, activiteiten, overOns } from '../lib/dorpsnavigatie';
+const actief = (route:string) => Astro.url.pathname.replace(/\/$/, '') === pad(route).replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="nl-BE"><head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  {process.env.WD_OMGEVING !== 'productie' && <meta name="robots" content="noindex,nofollow"/>}<meta name="theme-color" content="#244b3f"/>
+  <meta name="description" content="3012WD, het onafhankelijke bewonersplatform van Wilsele-Dorp."/>
+  <link rel="describedby" type="text/html" href="https://github.com/3012WD/website/blob/main/docs/BEELDTAAL.md#herkomst-per-beeldbestand" title="Gebruiksvoorwaarden per beeldbestand"/>
+  <link rel="icon" href={pad('favicon.svg')} type="image/svg+xml"/><title>{titel}</title>
+  <style is:inline set:html={`@font-face{font-family:Dorpskop;src:url("${pad('letters/bricolage-grotesque.woff2')}") format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Dorpstekst;src:url("${pad('letters/dm-sans.woff2')}") format("woff2");font-weight:100 1000;font-display:swap}`} />
+  <script is:inline>
+    try {
+      const thema = localStorage.getItem('wd-uitzicht');
+      if (thema === 'donker' || thema === 'licht') document.documentElement.dataset.thema = thema;
+      const maat = Number(localStorage.getItem('wd-letters') ?? 100);
+      if ([90,100,115,130,150].includes(maat)) document.documentElement.style.fontSize = maat + '%';
+    } catch {}
+  </script>
+</head><body>
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header class="dorpskop">
+  <div class="bovenlint"><div class="breedte lintbinnen">
+    <div class="lintoproep"><Icoon naam="hart" maat={15}/><a href={pad('lid-worden/')}>Word lid</a><i></i><a href={pad('nieuwsbrief/')}>Nieuwsbrief</a></div>
+    <div class="hulplinks"><a href={pad('vragen/')}>FAQ</a><a href={pad('dorp/3012wd/contact/')}>Contact</a><i></i><button id="thema" type="button" aria-label="Donker thema inschakelen"><Icoon naam="maan" maat={16}/></button><button type="button" id="kleiner" aria-label="Kleinere letters">A−</button><button type="button" id="groter" aria-label="Grotere letters">A+</button></div>
+  </div></div>
+  <div class="breedte hoofdbalk">
+    <a href={pad()} class="woordmerk" aria-label="3012WD, startpagina"><Kaartmerk klein/><span><b>3012<span>WD</span></b><small>Wilsele-Dorp</small></span></a>
+    <button class="menuknop" type="button" aria-controls="hoofdmenu" aria-expanded="false"><Icoon naam="menu"/> Menu</button>
+    <nav id="hoofdmenu" aria-label="Hoofdnavigatie">
+      <a href={pad('agenda/')} aria-current={actief('agenda/')?'page':undefined}>Dorpsagenda</a>
+      <MenuKeuze titel="Activiteiten" links={activiteiten}/>
+      <MenuKeuze titel="Werkgroepen" links={werkgroepen.map(g=>[g.titel,'dorp/werkgroepen/'+g.slug+'/'])}><div class="subkeus"><small>WD Algemeen</small>{verkiezingen.map(([naam,route])=><a href={pad(route)}>{naam}</a>)}</div></MenuKeuze>
+      <MenuKeuze titel="Dorpsdossiers" links={dossiers}/>
+      <a href={pad('verenigingen/')}>Verenigingen</a><a href={pad('ondernemers/')}>Ondernemers</a>
+      <MenuKeuze titel="Over ons" links={overOns}/>
+      <a class="inloggen" href={pad('buurtportaal/')}><Icoon naam="persoon" maat={16}/> Inloggen</a>
+      <a class="lidknop" href={pad('lid-worden/')}>Lid worden <Icoon naam="pijl" maat={15}/></a>
+    </nav>
+  </div>
+</header>
+<main id="inhoud" tabindex="-1">
+  {!startpagina && <Paginabeeld beeld={kopbeeld ?? dorpsbeeld(route)} volledig={volledigBeeld}/>}
+  <slot name="kop"/><slot/>
+</main>
+<figure class="toekomstrand">
+  <picture>
+    <source media="(max-width: 40rem)" width="850" height="994" srcset={pad('illustraties/dorpsgezichten-toekomst-mobiel.webp')}/>
+    <img src={pad('illustraties/dorpsgezichten-toekomst.webp')} alt="Het kruispunt bij Sint-Martinus met het lage oorlogsmonument, de Vaart ter hoogte van Marie Thumas en de beboste oever van de vijvers van Bellefroid." loading="lazy" width="3190" height="664"/>
+  </picture><figcaption>Wilsele-Dorp, een toekomstbeeld</figcaption>
+</figure>
+<footer class="dorpsvoet"><div class="breedte voetinhoud"><div><a href={pad()} class="woordmerk"><Kaartmerk klein/><span><b>3012WD</b><small>Wilsele-Dorp</small></span></a><p>Onafhankelijk bewonersplatform</p></div>
+<div><h2>Ons dorp</h2><a href={pad('dorp/')}>Alle dorpspagina’s</a><a href={pad('verenigingen/')}>Verenigingen</a><a href={pad('ondernemers/')}>Ondernemers</a></div>
+<div><h2>Meedoen</h2><a href={pad('buurtportaal/?actie=activiteit')}>Eigen activiteit indienen</a><a href={pad('lid-worden/')}>Lid worden</a><a href={pad('nieuwsbrief/')}>Nieuwsbrief en uitschrijven</a></div>
+<div><h2>3012WD</h2><a href={pad('dorp/3012wd/contact/')}>Contact</a><a href={pad('beheer/')+'?pagina='+encodeURIComponent(Astro.url.pathname)}>Pagina bewerken</a></div></div>
+<div class="breedte voetregel"><span>vzw 3012WD</span><a href={pad('privacy/')}>Privacyverklaring</a></div>
+</footer>
+<script>
+  const html = document.documentElement;
+  const thema = document.querySelector<HTMLButtonElement>('#thema')!;
+  const voorkeur = matchMedia('(prefers-color-scheme: dark)');
+  const donker = () => html.dataset.thema ? html.dataset.thema === 'donker' : voorkeur.matches;
+  function bewaar(sleutel:string, waarde:string){try {localStorage.setItem(sleutel, waarde)} catch {}}
+  function label(){thema.setAttribute('aria-label', donker()?'Licht thema inschakelen':'Donker thema inschakelen'); thema.title=thema.getAttribute('aria-label')!;}
+  label(); voorkeur.addEventListener('change', label);
+  thema.addEventListener('click',()=>{html.dataset.thema = donker()?'licht':'donker'; bewaar('wd-uitzicht',html.dataset.thema);label();});
+  const maten=[90,100,115,130,150];
+  const kleiner=document.querySelector<HTMLButtonElement>('#kleiner')!, groter=document.querySelector<HTMLButtonElement>('#groter')!;
+  function lettermaat(stap:number){
+    const huidig=parseFloat(html.style.fontSize)||100;
+    const index=Math.max(0,Math.min(maten.length-1,maten.indexOf(huidig)+stap));
+    html.style.fontSize=maten[index]+'%'; kleiner.disabled=index===0; groter.disabled=index===maten.length-1;
+    if(stap) bewaar('wd-letters',String(maten[index]));
+  }
+  lettermaat(0); kleiner.onclick=()=>lettermaat(-1); groter.onclick=()=>lettermaat(1);
+  const menu=document.querySelector<HTMLElement>('#hoofdmenu')!, knop=document.querySelector<HTMLButtonElement>('.menuknop')!;
+  document.documentElement.classList.add('met-script');
+  knop.onclick=()=>{const open=knop.getAttribute('aria-expanded')!=='true';knop.setAttribute('aria-expanded',String(open));menu.classList.toggle('menu-open',open);};
+  const keuzen=[...document.querySelectorAll<HTMLDetailsElement>('.dorpkeus')];
+  for(const keuze of keuzen) keuze.addEventListener('toggle',()=>{if(keuze.open)for(const ander of keuzen)if(ander!==keuze)ander.open=false;});
+  document.addEventListener('click',e=>{for(const keuze of keuzen)if(!keuze.contains(e.target as Node))keuze.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=keuzen.find(k=>k.open);if(open){open.open=false;open.querySelector('summary')?.focus();}else if(menu.classList.contains('menu-open')){knop.click();knop.focus();}});
+</script>
+</body></html>

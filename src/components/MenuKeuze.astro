@@ -1,0 +1,5 @@
+---
+import {pad} from '../lib/paden';import Icoon from './Icoon.astro';
+const {titel,links}=Astro.props;
+---
+<details class="dorpkeus"><summary>{titel} <Icoon naam="chevron" maat={13}/></summary><div>{links.map(([naam,route])=><a href={pad(route)}>{naam}</a>)}<slot/></div></details>

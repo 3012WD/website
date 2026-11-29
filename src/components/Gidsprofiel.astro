@@ -1,0 +1,25 @@
+---
+import Site from '../layouts/Site.astro';
+import {pad} from '../lib/paden';
+import {profielHtml} from '../lib/gidsweergave.mjs';
+import {profielprent} from '../lib/dorpsbeelden';
+import '../css/buurtportaal.css';
+const {profiel}=Astro.props;
+const fotos=(profiel.fotos||[]).map(f=>({...f,url:pad(f.bestand)}));
+const foto = !profiel.voorbeeld && profiel.indeling === 'breed' ? fotos[0] : undefined;
+const route = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+const kopbeeld = foto ?? profielprent(profiel.soort, profiel.categorie, route);
+const claim=profiel.voorbeeld?'':pad('buurtportaal/?actie=claim&profiel='+profiel.id);
+---
+<Site kopbeeld={kopbeeld} titel={profiel.titel+' · 3012WD'}><article class="breedte binnenpagina organisatieprofiel" data-basisprofiel={profiel.voorbeeld?'':profiel.id} set:html={profielHtml(profiel,{fotos,activiteiten:profiel.voorbeeldactiviteiten,claim,bron:!profiel.voorbeeld})}></article></Site>
+<script>
+ import {api,leesPubliekeBijdragen} from '../lib/portaal-publiek.mjs';
+ import {bedienKaart} from '../lib/gidsweergave.mjs';
+ import {tekenProfiel} from '../lib/gidsdetail.mjs';
+ const root=document.querySelector<HTMLElement>('.organisatieprofiel')!;
+ bedienKaart(root);
+ if(root.dataset.basisprofiel){
+   try{const alle=await leesPubliekeBijdragen();const p=alle.find(r=>r.id===root.dataset.basisprofiel);if(p)tekenProfiel(root,p,alle,true);else if(api){root.replaceChildren();const kop=document.createElement('h1');kop.textContent='Dit profiel is niet beschikbaar';root.append(kop);}}
+   catch{const status=document.createElement('p');status.textContent='Je ziet de opgeslagen vermelding. Recente wijzigingen zijn tijdelijk niet beschikbaar.';root.append(status);}
+ }
+</script>

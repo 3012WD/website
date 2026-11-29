@@ -1,0 +1,7 @@
+---
+import basis from '../../data/basisverenigingen.json';
+import {slug} from '../../lib/gidsweergave.mjs';
+import Gidsprofiel from '../../components/Gidsprofiel.astro';
+export function getStaticPaths(){return basis.map(profiel=>({params:{naam:slug(profiel.titel)},props:{profiel}}));}
+---
+<Gidsprofiel profiel={Astro.props.profiel} />

@@ -1,0 +1,19 @@
+---
+import {indelingen} from '../../diensten/buurtportaal/profiel.mjs';
+---
+<fieldset id="profielvelden" data-veld="profiel" hidden>
+<legend>Publiek organisatieprofiel</legend>
+<p>Vul alleen gegevens in die op de website mogen staan. Laat een veld leeg als het niet van toepassing is.</p>
+<div class="portaalrij"><label>Categorie<select name="categorie" aria-label="Categorie"></select></label><label>Profielindeling<select name="indeling" aria-label="Profielindeling">{Object.entries(indelingen).map(([waarde,naam])=><option value={waarde}>{naam}</option>)}</select></label></div>
+<label>Uitgebreide voorstelling<textarea name="verhaal" rows="4" maxlength="3000"></textarea></label>
+<div class="portaalrij"><label>Publieke contactpersoon<input name="contactpersoon" maxlength="100" /></label><label>Publiek e-mailadres<input name="contactmail" type="email" maxlength="160" /></label><label>Publiek telefoonnummer<input name="telefoon" type="tel" maxlength="60" /></label></div>
+<label>Adres of ontmoetingsplaats<input name="adres" maxlength="230" /></label>
+<div class="portaalrij"><label>Breedtegraad kaartpunt<input name="lat" type="number" min="-85" max="85" step="any" placeholder="50.90" /></label><label>Lengtegraad kaartpunt<input name="lon" type="number" min="-180" max="180" step="any" placeholder="4.70" /></label></div>
+<label>Openingsuren of ontmoetingsmomenten<textarea name="uren" rows="3" maxlength="800"></textarea></label>
+<label>Toegankelijkheid<textarea name="toegankelijkheid" rows="2" maxlength="800"></textarea></label>
+<label>Sociale links (één HTTPS-link per regel)<textarea name="sociaal" rows="2" maxlength="1684"></textarea></label>
+<h3>Foto’s</h3><p>Voeg maximaal drie eigen of vrijgegeven beelden toe. JPEG, PNG of WebP tot 8 MB. Het portaal verkleint elke foto en verwijdert de bestandsmetadata. De eerste foto is het openingsbeeld.</p>
+<label>Foto toevoegen<input name="fotobestand" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+<div id="profielbeelden"></div><p role="status" id="fotostatus"></p>
+<h3>Volgorde op de pagina</h3><ol id="profielvolgorde"></ol>
+</fieldset>

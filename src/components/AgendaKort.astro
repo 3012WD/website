@@ -1,0 +1,11 @@
+---
+import { redactieAgenda } from '../lib/agenda-inhoud';
+import { vandaag, tijdvak } from '../lib/agenda.mjs';
+import { datumtekst } from '../lib/paden';
+const { maximum = 3 } = Astro.props;
+const dagen = redactieAgenda.filter(item => item.datum >= vandaag()).slice(0, maximum);
+---
+<div class="agenda-kort" data-korte-agenda data-agenda={JSON.stringify(redactieAgenda)} data-maximum={maximum}>
+  {dagen.length ? <ul>{dagen.map(item => <li><time datetime={item.datum}>{[datumtekst(item.datum), tijdvak(item.aanvang, item.einde)].filter(Boolean).join(' · ')}</time> <a href={item.url}>{item.titel}</a> {item.status !== 'gepland' && <strong>{item.status}</strong>}</li>)}</ul> : <p>Geen actuele agendapunten</p>}
+</div>
+<script>import '../lib/agenda-weergave';</script>

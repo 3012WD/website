@@ -1,0 +1,110 @@
+---
+import reeks from '../data/dorpsreeks.json';
+import { versiepad } from '../lib/versiepad';
+
+interface Props { titel: string; beelden: string[]; index: number }
+const { titel, beelden, index } = Astro.props;
+const kop = 'dorpsreeks-' + index;
+const catalogus = new Map(reeks.map(beeld => [beeld.id, beeld]));
+const selectie = beelden.map(id => {
+  const beeld = catalogus.get(id);
+  if (!beeld) throw new Error('Onbekend dorpsbeeld: ' + id);
+  return beeld;
+});
+---
+<section class="dorpsreeks breedte" data-dorpsreeks aria-labelledby={kop}>
+  <div class="reeksbalk">
+    <h2 id={kop}>{titel}</h2>
+    <div class="reeksbediening" hidden>
+      <button type="button" data-vorige aria-label="Vorige beelden" aria-controls={kop + '-beelden'}>←</button>
+      <span data-stand role="status" aria-live="polite"></span>
+      <button type="button" data-volgende aria-label="Volgende beelden" aria-controls={kop + '-beelden'}>→</button>
+    </div>
+  </div>
+  <ol class="reeksstrook" tabindex="0" id={kop + '-beelden'} aria-label="Dorpsbeelden">
+    {selectie.map(beeld => <li>
+      <a href={versiepad('illustraties/dorpsreeks/' + beeld.id + '.webp')}>
+        <img loading="lazy" decoding="async" width="640" height="410"
+          src={versiepad('illustraties/dorpsreeks/klein/' + beeld.id + '.webp')} alt={beeld.alt}/>
+        <span>{beeld.titel}</span>
+      </a>
+    </li>)}
+  </ol>
+  <dialog aria-labelledby={kop + '-bijschrift'}>
+    <form method="dialog"><button type="submit">Sluiten</button></form>
+    <figure><img alt=""/><figcaption id={kop + '-bijschrift'}></figcaption></figure>
+  </dialog>
+</section>
+<style>
+  .dorpsreeks { margin-block: clamp(2.3rem, 5vw, 4.5rem); }
+  .reeksbalk, .reeksbediening { display: flex; align-items: center; gap: .75rem; }
+  .reeksbalk { justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
+  .reeksbalk h2 { margin: 0; }
+  .reeksbediening[hidden] { display: none; }
+  .reeksbediening span { font-variant-numeric: tabular-nums; font-size: .88rem; white-space: nowrap; }
+  button { background: var(--papier); border: 1px solid var(--lijn); color: var(--inkt); border-radius: 2rem; padding: .4rem .85rem; font: inherit; cursor: pointer; min-height: 2.5rem; }
+  button:disabled { opacity: .45; cursor: default; }
+  .reeksstrook { --aantal: 3; --ruimte: 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--aantal) - 1) * var(--ruimte)) / var(--aantal)); gap: var(--ruimte); list-style: none; margin: 0; padding: .2rem 0 .6rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .reeksstrook li { min-width: 0; scroll-snap-align: start; }
+  .reeksstrook a { display: block; color: var(--inkt); text-decoration: none; }
+  .reeksstrook a:hover span, .reeksstrook a:focus-visible span { text-decoration: underline; }
+  .reeksstrook img { display: block; width: 100%; height: auto; border-radius: .85rem; }
+  .reeksstrook span { display: block; margin-top: .5rem; font-weight: 650; }
+  dialog { width: fit-content; max-width: min(94vw, 90rem); max-height: 94dvh; padding: .85rem; border: 1px solid var(--lijn); border-radius: 1rem; background: var(--papier); color: var(--inkt); }
+  dialog::backdrop { background: rgb(12 20 16 / .88); }
+  dialog form { text-align: right; margin: 0 0 .55rem; }
+  dialog figure { margin: 0; }
+  dialog img { display: block; max-width: 100%; max-height: 73dvh; width: auto; margin: auto; object-fit: contain; }
+  dialog figcaption { margin-top: .5rem; }
+  @media (max-width: 58rem) { .reeksstrook { --aantal: 2; } }
+  @media (max-width: 36rem) { .reeksstrook { --aantal: 1; } }
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-dorpsreeks]')) {
+    const lijst = root.querySelector<HTMLOListElement>('ol')!;
+    const kaarten = Array.from(lijst.querySelectorAll('li'));
+    const vorige = root.querySelector<HTMLButtonElement>('[data-vorige]')!;
+    const volgende = root.querySelector<HTMLButtonElement>('[data-volgende]')!;
+    const stand = root.querySelector<HTMLElement>('[data-stand]')!;
+    const bediening = root.querySelector<HTMLElement>('.reeksbediening')!;
+    const dialoog = root.querySelector<HTMLDialogElement>('dialog')!;
+    const groot = dialoog.querySelector('img')!;
+    const bijschrift = dialoog.querySelector('figcaption')!;
+    const aantal = () => Number(getComputedStyle(lijst).getPropertyValue('--aantal'));
+    const stap = () => kaarten.length > 1 ? kaarten[1].getBoundingClientRect().left - kaarten[0].getBoundingClientRect().left : lijst.clientWidth;
+    const positie = () => Math.round(lijst.scrollLeft / stap());
+    function bijwerken() {
+      const start = positie();
+      vorige.disabled = start === 0;
+      volgende.disabled = start + aantal() >= kaarten.length;
+      const einde = Math.min(kaarten.length, start + aantal());
+      const bereik = einde === start + 1 ? String(einde) : (start + 1) + '–' + einde;
+      const aanduiding = bereik + ' van ' + kaarten.length;
+      if (stand.textContent !== aanduiding) stand.textContent = aanduiding;
+      bediening.hidden = kaarten.length <= aantal();
+    }
+    function ga(naar: number) {
+      lijst.scrollTo({ left: Math.max(0, naar) * stap(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+    vorige.addEventListener('click', () => ga(positie() - aantal()));
+    volgende.addEventListener('click', () => ga(positie() + aantal()));
+    lijst.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      ga(positie() + (e.key === 'ArrowLeft' ? -1 : 1));
+    });
+    lijst.addEventListener('scroll', bijwerken, { passive: true });
+    new ResizeObserver(bijwerken).observe(lijst);
+    lijst.addEventListener('click', e => {
+      const link = e.target instanceof Element ? e.target.closest('a') : null;
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      groot.src = link.href;
+      groot.alt = link.querySelector('img')!.alt;
+      bijschrift.textContent = link.querySelector('span')!.textContent;
+      dialoog.showModal();
+    });
+    dialoog.addEventListener('close', () => groot.removeAttribute('src'));
+    bijwerken();
+  }
+</script>

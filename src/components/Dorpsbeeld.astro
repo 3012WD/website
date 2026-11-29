@@ -1,0 +1,44 @@
+---
+import { pad } from '../lib/paden';
+import Kaartmerk from './Kaartmerk.astro';
+import Icoon from './Icoon.astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+const { video='', eigen, mobiel, eerste=true } = Astro.props;
+for (const bestand of [eigen?.bestand, mobiel?.bestand, video].filter(Boolean)) {
+  if (!existsSync(resolve('public', '.' + bestand))) throw new Error('Bestand voor openingsbeeld ontbreekt: ' + bestand);
+}
+const bron=eigen ? pad(eigen.bestand) : pad('illustraties/vlak.webp');
+const mobielPad=eigen ? (mobiel ? pad(mobiel.bestand) : '') : pad('illustraties/dorpscollage-mobiel.webp');
+const alternatief=eigen?.alt || 'De Sint-Martinuskerk, de Vaart onder de E314, de Marie-Thumassite en de oever van Bellefroid.';
+---
+<section class="landschap breedte" aria-label="Dorpsbeeld Wilsele-Dorp">
+  <div class="beeldvlak" data-dorpsbeeld>
+    <picture class="panorama">{mobielPad && <source media="(max-width: 39rem)" srcset={mobielPad}/>}<img class="panorama" fetchpriority="high" width="1900" height="720" src={bron} alt={alternatief}/></picture>
+    {video && <><video class="panorama" poster={bron} muted loop playsinline preload="none" data-bron={pad(video)}></video><button type="button" class="videoknop">Beeld afspelen</button></>}
+    <div class="zegelplaats"><div class="dorpszegel"><Kaartmerk/><div><span>Wilsele-Dorp</span>{eerste?<h1>3012<span>WD</span></h1>:<strong>3012<span>WD</span></strong>}</div></div></div>
+  </div>
+  <a class="vrijwilligerspin" href={pad('vrijwilliger/')}><span class="pinvorm"></span><span class="pininhoud"><Icoon naam="hart" maat={23}/><strong>Vrijwilligers<br/>gezocht</strong><span>Doe mee <Icoon naam="pijl" maat={13}/></span></span></a>
+</section>
+<script>
+  const voorkeur=matchMedia('(prefers-reduced-motion: reduce)');
+  for(const vak of document.querySelectorAll<HTMLElement>('[data-dorpsbeeld]')){
+    const zegel=vak.querySelector<HTMLElement>('.dorpszegel')!;
+    const reset=()=>{zegel.style.transform='';};
+    vak.addEventListener('pointermove',e=>{
+      if(voorkeur.matches||e.pointerType!=='mouse')return reset();
+      const box=vak.getBoundingClientRect();
+      const x=(e.clientX-box.left)/box.width-.5, y=(e.clientY-box.top)/box.height-.5;
+      zegel.style.transform='perspective(700px) rotateY('+(x*18)+'deg) rotateX('+(-y*15)+'deg)';
+    });vak.addEventListener('pointerleave',reset);voorkeur.addEventListener('change',reset);
+    const video=vak.querySelector('video'),knop=vak.querySelector<HTMLButtonElement>('.videoknop');
+    if(video && knop){
+      const sync=()=>{knop.textContent=video.paused?'Beeld afspelen':'Beeld pauzeren';};
+      const start=async()=>{if(!video.src)video.src=video.dataset.bron!;try{await video.play();}catch{sync();}};
+      knop.onclick=()=>video.paused?void start():video.pause();
+      video.onplay=sync;video.onpause=sync;
+      voorkeur.addEventListener('change',()=>{if(voorkeur.matches)video.pause();});
+      if(!voorkeur.matches)void start();
+    }
+  }
+</script>

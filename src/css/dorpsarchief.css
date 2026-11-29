@@ -1,0 +1,18 @@
+.dorpsartikel,.dorpsindex{width:min(100% - 2.4rem,70rem);margin:clamp(2.5rem,6vw,5rem) auto}
+.dorpsartikel{max-width:54rem}.dorpsartikel header{margin:1.75rem 0}.dorpsartikel h1,.dorpsindex h1{overflow-wrap:anywhere}
+.dorpsrubriek,.dorpskruimels,.dorpsbron{font-size:.94rem}.dorpsrubriek{font-weight:700}.dorpskruimels{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.brontekst{max-width:72ch;line-height:1.7;overflow-wrap:anywhere}.brontekst h2,.dorpverder h2{margin:1.65em 0 .55em}.brontekst p{margin:0 0 1em}
+.brontekst ul,.brontekst ol{padding-inline-start:1.4em}.brontekst li>p{margin:.2em 0}
+.dorpsbron{border-top:1px solid currentColor;margin:3rem 0 0;padding:1.2rem 0}.dorpsbron p{max-width:65ch}
+.dorpszoeken{display:grid;gap:.4rem;max-width:34rem;margin:1.6rem 0}.dorpszoeken label{font-weight:650}.dorpszoeken input{width:100%;font:inherit;padding:.65em .9em;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.5rem}
+.dorpsgroepen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.6rem}.dorpsgroepen section{border-top:1px solid currentColor;padding-top:1.2rem}.dorpsgroepen h2{font-size:1.35rem}
+.dorpsgroepen ul,.dorpverder ul{padding-inline-start:1.1rem}.dorpsgroepen li,.dorpverder li{margin:.4em 0}
+.dorpsbeeldreeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+.dorpsbeeldreeks figure { margin: 0; }
+.dorpsbeeldreeks img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.dorpsbeeldreeks figcaption { margin-block-start: .5rem; font-size: .94rem; }

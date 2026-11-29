@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "buurtportaal-3012wd-proef",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "MODUS": "interne-proef",
+    "SITE_ORIGINS": "https://3012wd.github.io",
+    "FIREBASE_PROJECT": "VUL-HET-EIGEN-FIREBASEPROJECT-IN"
+  },
+  "d1_databases": [
+    {"binding": "DB", "database_name": "3012wd-buurtproef", "database_id": "VUL-HET-D1-NUMMER-IN"}
+  ]
+}

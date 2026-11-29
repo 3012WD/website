@@ -1,0 +1,126 @@
+:root {
+  --grond:#f9f6ec; --papier:#fffcf4; --inkt:#233e32; --water:#285341; --accent:#a83e25;
+  --zacht:#e6eddc; --lijn:#d9dacb; --sub:#516052; --lichtgoud:#f4e4ae; --lichtgroen:#e6eadb;
+  --boven:#274a3c; --opboven:#f9f3e1; --terrakleur:#a84029; --schaduw:0 8px 24px #2e33230b;
+  color:var(--inkt);background:var(--grond);font-family:Dorpstekst,system-ui,sans-serif;line-height:1.55;
+}
+:root[data-thema=donker] {
+  color-scheme:dark;--grond:#1c2822;--papier:#25352d;--inkt:#f4eedf;--water:#c3d5ad;--accent:#ffae80;--zacht:#36483b;--lijn:#506154;--sub:#bfccb9;--lichtgoud:#463d2a;--lichtgroen:#304039;--boven:#14221c;--opboven:#f2eedb;--terrakleur:#a73d24
+}
+@media(prefers-color-scheme:dark){:root:not([data-thema=licht]){
+  color-scheme:dark;--grond:#1c2822;--papier:#25352d;--inkt:#f4eedf;--water:#c3d5ad;--accent:#ffae80;--zacht:#36483b;--lijn:#506154;--sub:#bfccb9;--lichtgoud:#463d2a;--lichtgroen:#304039;--boven:#14221c;--opboven:#f2eedb;--terrakleur:#a73d24
+}}
+body{color:var(--inkt);background:var(--grond);font-family:Dorpstekst,system-ui,sans-serif}
+h1,h2,h3,h4,.woordmerk,.dorpszegel,.pininhoud strong{font-family:Dorpskop,Dorpstekst,system-ui,sans-serif;color:var(--inkt);font-weight:760;letter-spacing:-.043em}
+h1{font-size:clamp(2.5rem,5vw,4.3rem)}h2{font-size:clamp(1.75rem,3vw,2.6rem)}h3{font-size:1.45rem}
+a{color:var(--water)}a:hover{color:var(--accent)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #d28624!important;outline-offset:4px}
+.breedte{width:min(calc(100% - clamp(2rem,7.3vw,8rem)),90rem);margin-inline:auto}
+.skip:focus{z-index:100}.knop,.lidknop,.inloggen,.menuknop{display:inline-flex;gap:.47rem;align-items:center;justify-content:center;font-weight:730;text-decoration:none;line-height:1.25}
+.knop,.lidknop{color:white;background:var(--terrakleur);border:1px solid transparent;border-radius:1.7rem;padding:.68rem 1.12rem}
+.knop:hover,.lidknop:hover{background:#87341f;color:white}
+.bovenlint{background:var(--boven);color:var(--opboven);font-size:.77rem}
+.lintbinnen,.lintoproep,.hulplinks{display:flex;align-items:center}
+.lintbinnen{justify-content:space-between;min-height:2.15rem;gap:.5rem}
+.lintoproep{gap:.7rem}.hulplinks{gap:1rem}
+.bovenlint a{color:inherit;text-decoration:none;font-weight:580}.bovenlint a:hover{text-decoration:underline}
+.bovenlint i{height:.82rem;border-left:1px solid #b5cbb076}
+.bovenlint button{border:0;background:none;color:inherit;font-size:.81rem;font-weight:680;min-height:2rem;display:grid;place-items:center;padding:0 .15rem}
+.bovenlint button:disabled{opacity:.55}.lintoproep svg{color:#f8d397}.dorpskop{position:relative;z-index:4}
+.hoofdbalk{min-height:5.15rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.72rem}
+.woordmerk{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;white-space:nowrap;line-height:1}
+.woordmerk:hover{color:var(--inkt)}.woordmerk .kaartmerk{width:2.1rem;height:3.1rem}
+.woordmerk b{font-size:2.08rem;letter-spacing:-.072em;line-height:.95;font-weight:800}
+.woordmerk b span,.begroeting em,.dorpszegel h1 span,.dorpszegel strong span{color:var(--accent)}
+.woordmerk small{display:block;font:620 .65rem/1.25 Dorpstekst,sans-serif;letter-spacing:.015em;margin-top:.26rem}
+#hoofdmenu{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.65rem,1.65vw,1.85rem);font-size:.88rem}
+#hoofdmenu>a,#hoofdmenu summary{font-weight:710;color:var(--inkt);text-decoration:none;white-space:nowrap}
+#hoofdmenu>a:hover,#hoofdmenu summary:hover{color:var(--accent)}
+#hoofdmenu>a[aria-current=page]:not(.lidknop){color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.46rem}
+#hoofdmenu .inloggen{border:1px solid var(--lijn);border-radius:3rem;padding:.59rem .92rem}
+#hoofdmenu .lidknop{color:white;margin-left:-.5rem;padding:.67rem 1rem}
+.dorpkeus{position:relative}.dorpkeus summary{display:flex;align-items:center;gap:.2rem;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}.dorpkeus>div{position:absolute;top:calc(100% + .4rem);min-width:12.5rem;right:0;background:var(--papier);padding:.6rem;border:1px solid var(--lijn);border-radius:.75rem;box-shadow:0 12px 30px #0002}
+.dorpkeus>div a{display:block;font-weight:600;padding:.4rem .55rem;text-decoration:none}.dorpkeus>div a:hover{background:var(--zacht)}
+.menuknop{display:none;background:var(--papier);color:var(--inkt);border:1px solid var(--lijn);border-radius:2rem;padding:.5rem .9rem}
+.landschap{position:relative}.beeldvlak{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:1.35rem;background:#c6aa6b;aspect-ratio:3.17}
+.panorama{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}.beeldvlak video{z-index:-1}
+.videoknop{position:absolute;bottom:.85rem;left:.85rem;background:#223f33;color:white;border:none;border-radius:3rem;padding:.5rem 1rem}
+.zegelplaats{align-self:center;perspective:700px}.dorpszegel{--inkt:#203e31;--accent:#a84129;display:flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem .8rem .9rem;border-radius:1.1rem;position:relative;background:#fff4db;border:2px solid #664b34;box-shadow:3px 5px 0 #563f2ca6,0 12px 26px #39270d30;text-align:left;transform-style:preserve-3d;transition:transform .14s ease-out}
+.dorpszegel:before{content:"";position:absolute;inset:4px;border:1px solid #a68e69;border-radius:.84rem;pointer-events:none}
+.dorpszegel>.kaartmerk{height:clamp(4.1rem,6.9vw,7rem);width:auto}.dorpszegel h1,.dorpszegel strong{display:block;font-size:clamp(2.7rem,5.4vw,5.4rem);line-height:1.03;letter-spacing:-.091em;margin:0;font-weight:800}.dorpszegel div>span{display:block;font-size:clamp(.62rem,.86vw,.88rem);letter-spacing:.14em;font-weight:780;text-transform:uppercase}
+.vrijwilligerspin{width:clamp(6.5rem,9.5vw,9rem);aspect-ratio:1;position:absolute;right:5.1%;bottom:1.7rem;display:grid;place-items:center;color:#fff7e4;text-decoration:none;filter:drop-shadow(2px 4px 1px #301c1e36)}
+.pinvorm{position:absolute;inset:0;transform:rotate(-45deg);background:var(--terrakleur);border-radius:50% 50% 50% 16%;border:3px solid #fff7df}
+.pininhoud{position:relative;display:grid;justify-items:center;gap:.2rem;text-align:center}.pininhoud strong{color:#fff8e8;font-size:clamp(.94rem,1.38vw,1.25rem);line-height:.97;letter-spacing:-.035em}.pininhoud>span{font-size:.69rem;display:flex;align-items:center;gap:.2rem;color:#ffeabf}.vrijwilligerspin:hover{color:white}.vrijwilligerspin:hover .pinvorm{background:#88361f}
+.beeldvoet{min-height:2.42rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--sub);font-size:.72rem;padding:.37rem .18rem}
+.beeldvoet>*,.tekstlink,.vaklink{display:inline-flex;align-items:center;gap:.42rem}.beeldvoet a{color:var(--sub);font-weight:640;text-decoration:none}.beeldvoet a:hover{text-decoration:underline}
+.dorpsintro{display:grid;grid-template-columns:1.34fr .85fr .93fr;gap:clamp(1rem,2.5vw,2.55rem);align-items:stretch;margin-block:1.32rem 2.7rem}
+.begroeting{padding:.3rem .65rem .1rem 0}.begroeting h2{font-size:clamp(1.8rem,2.75vw,2.85rem);line-height:1.04}.begroeting em{font-style:normal}.begroeting p{color:var(--sub);max-width:56ch;font-size:.97rem}.begroeting p a{color:inherit}
+.tekstlink,.vaklink{color:var(--water);font-weight:760;text-decoration:none;font-size:.87rem}.tekstlink:hover,.vaklink:hover{text-decoration:underline}
+.kortvak{position:relative;border-radius:.88rem;background:var(--papier);border:1px solid var(--lijn);padding:1.15rem 1.25rem .8rem;display:flex;flex-direction:column;min-width:0;box-shadow:var(--schaduw)}
+.vaktitel{display:flex;align-items:center;gap:.55rem;border-bottom:1px solid var(--lijn);padding-bottom:.75rem}
+.vaktitel h2{font-size:clamp(1.2rem,1.6vw,1.55rem);letter-spacing:-.047em;margin:0}.vaktitel>svg{color:var(--accent)}
+.agenda-kort{margin:.85rem 0;color:var(--sub);font-size:.9rem}.agenda-kort p{margin:0}.vaklink{margin-top:auto;padding-top:.75rem}
+.dossierlinks{padding:0;margin:.35rem 0 0;list-style:none}.dossierlinks li+li{border-top:1px solid var(--lijn)}.dossierlinks a{min-height:2rem;display:flex;align-items:center;justify-content:space-between;text-decoration:none;font-size:.88rem;font-weight:650}
+.dorpsnieuws{border-block:1px solid var(--lijn);padding-block:2.5rem 2.8rem;background:var(--lichtgroen)}
+.rijtitel,.staalkop{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.15rem}.rijtitel h2,.staalkop h2{margin:0}
+.verhalen,.gidsrij,.keuzerij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
+.dorpskaart{overflow:hidden;border-radius:.85rem;text-decoration:none;background:var(--papier);color:var(--inkt);border:1px solid var(--lijn);display:flex;flex-direction:column}
+.dorpskaart>img{width:100%;aspect-ratio:1.95;object-fit:cover}.dorpskaart>div{padding:1rem 1.2rem 1.2rem}.dorpskaart small{color:var(--accent);font-weight:750;font-size:.72rem}.dorpskaart h3{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin:.25rem 0}.dorpskaart p{color:var(--sub);font-size:.87rem;margin:.4rem 0 0}
+.dorpsteams,.gidsblok,.dorpsbrief{margin-block:2.6rem}.teamrij{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}.teamrij a,.gidsrij a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--inkt);background:var(--papier);border:1px solid var(--lijn);border-radius:.7rem;padding:1rem;font-weight:710}.teamrij a>svg:first-child,.gidsrij a>svg:first-child{color:var(--accent)}.teamrij a>svg:last-child,.gidsrij a>svg:last-child{margin-left:auto}
+.gidsrij h3{margin:0;font-size:1.2rem}.dorpsbrief{background:var(--lichtgoud);padding:1.8rem 2rem;display:flex;align-items:center;gap:1.2rem;border-radius:1rem}.dorpsbrief h2,.dorpsbrief p{margin:0}.dorpsbrief a{margin-left:auto}.dorpsbrief>svg{color:var(--accent)}
+.dorpsvoet{background:var(--boven);color:var(--opboven);padding:2.2rem 0 .8rem;font-size:.85rem}.dorpsvoet .woordmerk,.dorpsvoet h2,.dorpsvoet a,.dorpsvoet a:hover{color:var(--opboven)}.voetinhoud{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:1.3rem}.voetinhoud>div>a:not(.woordmerk){display:block;margin:.25rem 0;text-decoration:none}.voetinhoud>div>a:hover{text-decoration:underline}.voetinhoud h2{font-size:1.1rem}.voetinhoud p{margin:.75rem 0}.voetregel{display:flex;justify-content:space-between;padding-top:.85rem;margin-top:1.5rem;border-top:1px solid #ffffff32;font-size:.72rem}
+.binnenpagina{margin-block:2.2rem 4rem;min-height:45vh}.smalle-tekst,.leespagina{max-width:65rem}.binnenpagina>.intro{max-width:63ch;font-size:1.12rem;color:var(--sub)}
+.keuzerij article,.staal,.logovergelijk,.faqvraag{background:var(--papier);border:1px solid var(--lijn);border-radius:.85rem;padding:1.5rem}.keuzerij h2{font-size:1.55rem;margin-top:.7rem}.keuzerij article{display:flex;flex-direction:column;align-items:flex-start}.keuzerij .knop{margin-top:auto}.faqvraag{margin:.7rem 0;padding:.85rem 1.1rem}.faqvraag summary{cursor:pointer;font-weight:690}.faqvraag p{margin:.6rem 0 0}
+.staal{margin:1.6rem 0;padding:1.2rem;box-shadow:var(--schaduw)}.staalkop h2{font-size:1.65rem}.staalbeeld{width:100%;border-radius:.5rem}.staalvoet{display:flex;align-items:center;gap:.85rem;margin-top:1rem}.staalvoet p{margin:0}.staalvoet>a{margin-left:auto;font-weight:650}.staalicoon img{border-radius:100%;border:1px solid var(--lijn)}.logovergelijk>div{display:flex;gap:1.5rem;flex-wrap:wrap}.logovergelijk figure{margin:0;text-align:center}.logovergelijk figure img{height:10rem;width:auto;margin:.5rem auto}.logovergelijk figcaption{font-size:.85rem}
+@media(max-width:66rem){#hoofdmenu{gap:.75rem;font-size:.82rem}.dorpsintro{gap:.95rem;grid-template-columns:1.2fr .85fr 1fr}.kortvak{padding:.85rem}.hoofdbalk{min-height:4.65rem}.woordmerk b{font-size:1.8rem}}
+@media(max-width:54rem){.hoofdbalk{flex-wrap:wrap}.met-script .menuknop{display:flex}.met-script #hoofdmenu:not(.menu-open){display:none}#hoofdmenu{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:.9rem;padding:.75rem 0;border-top:1px solid var(--lijn)}#hoofdmenu .lidknop{margin:0}.dorpkeus>div{right:auto;left:0}.dorpsintro{grid-template-columns:1fr 1fr}.begroeting{grid-column:1/-1}.begroeting p{max-width:75ch}.teamrij{grid-template-columns:repeat(2,1fr)}.beeldvlak{aspect-ratio:2.55}.voetinhoud{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:39rem){.breedte{width:calc(100% - 1.65rem)}.lintbinnen{min-height:2.25rem}.lintoproep{gap:.4rem}.hulplinks{gap:.52rem}.hulplinks i{display:none}.bovenlint{font-size:.7rem}.bovenlint button{font-size:.74rem;min-width:1.35rem}.hoofdbalk{min-height:4.2rem}.woordmerk .kaartmerk{height:2.7rem;width:1.85rem}.beeldvlak{aspect-ratio:auto;height:clamp(15.5rem,62vw,22rem);border-radius:1rem}.panorama{object-position:48% 50%}.dorpszegel{padding:.65rem .9rem .65rem .6rem;gap:.3rem}.dorpszegel>.kaartmerk{height:3.65rem}.dorpszegel h1,.dorpszegel strong{font-size:2.55rem}.dorpszegel div>span{font-size:.55rem}.vrijwilligerspin{width:5.75rem;right:5%;bottom:3.05rem}.pininhoud>svg{height:15px}.pininhoud strong{font-size:.85rem}.pininhoud>span{font-size:.59rem}.beeldvoet{align-items:flex-start;min-height:2.5rem;padding-top:.65rem;gap:.45rem;font-size:.62rem}.beeldvoet>span,.beeldvoet>a{gap:.22rem}.beeldvoet svg{flex:none;width:.68rem}.dorpsintro{margin-block:1.2rem 1.65rem;gap:.7rem}.vaktitel{gap:.3rem}.vaktitel svg{width:18px}.vaktitel h2{font-size:1.03rem}.vaklink,.dossierlinks a,.agenda-kort{font-size:.8rem}.begroeting{padding-bottom:.45rem}.verhalen,.gidsrij,.keuzerij{grid-template-columns:1fr}.dorpsnieuws{padding-block:1.65rem}.rijtitel,.staalkop{align-items:center;flex-wrap:wrap;gap:.5rem}.teamrij a{padding:.75rem;font-size:.9rem}.dorpsteams,.gidsblok,.dorpsbrief{margin-block:1.75rem}.dorpsbrief{padding:1.1rem;flex-wrap:wrap}.dorpsbrief a{margin:0}.voetinhoud{gap:1.15rem .65rem}.staalvoet{flex-wrap:wrap}.staalvoet p{max-width:calc(100% - 4.5rem)}.staalvoet>a{margin:0}.staal{padding:.85rem}.logovergelijk figure img{height:7rem}.binnenpagina{margin-block:1.6rem 2rem}}
+@media(max-width:25rem){.lintoproep>svg{display:none}.hulplinks{gap:.36rem}.dorpsintro{grid-template-columns:1fr}.beeldvoet>span{max-width:49%}.pininhoud{gap:.1rem}}
+@media(prefers-reduced-motion:reduce){.dorpszegel{transition:none}}
+@media(min-width:40rem){.beeldvoet{justify-content:flex-start;gap:1rem}.beeldvoet a{border-left:1px solid var(--lijn);padding-left:1rem}}
+@media(max-width:39rem){.zegelplaats{translate:0 -.7rem}}
+#inhoud h1{overflow-wrap:anywhere}.artikelrij .dorpskaart.compact>img{aspect-ratio:2.3}.artikelrij .dorpskaart.naast{display:grid;grid-template-columns:1fr 1fr;align-items:center}.artikelrij .dorpskaart.naast img{height:100%;object-fit:cover}@media(max-width:40rem){.artikelrij .dorpskaart.naast{display:flex}}
+@media(max-width:24rem){.teamrij{grid-template-columns:1fr}.voetinhoud{grid-template-columns:repeat(2,minmax(0,1fr))}.voetinhoud a{overflow-wrap:anywhere}.lintbinnen{flex-wrap:wrap;justify-content:space-between}}
+.beeldvlak{aspect-ratio:20/7}.panorama img{width:100%;height:100%;object-fit:cover}.landschap .panorama img{z-index:auto}
+@media(max-width:39rem){.beeldvlak{aspect-ratio:990/618;height:auto}.dorpszegel{scale:.84}.zegelplaats{translate:4% -5%}.vrijwilligerspin{width:5.25rem;bottom:2.75rem;right:3%}}
+.dorpszegel{background:rgb(255 244 219 / .79)}
+.landschap{margin-bottom:3rem}.vrijwilligerspin{bottom:0}.toekomstrand{margin:2rem 0 0;background:var(--grond)}.toekomstrand img{display:block;width:100%;height:auto}.toekomstrand figcaption{background:var(--boven);color:var(--opboven);padding:.45rem 5%;font-size:.77rem;text-align:right}
+#hoofdmenu{gap:clamp(.4rem,1vw,1rem)}.subkeus{border-top:1px solid var(--lijn);padding:.45rem .1rem}.subkeus small{color:var(--sub);padding:.4rem;font-weight:650}.subkeus a{margin-left:.6rem}
+.kennismaking{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}.kennismaking.gidskaarten{grid-template-columns:repeat(3,minmax(0,1fr))}.kennismaking article{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid var(--lijn);border-radius:1rem;background:var(--papier);padding:1rem}.kennismaking h3{margin:.2rem 0 .45rem}.kennismaking p{font-size:.95rem}.kennismaking address{font-style:normal;font-size:.88rem;overflow-wrap:anywhere;margin-top:auto}.kennismaking address strong,.kennismaking address a{display:block}
+.dorpsintro{margin-block:2.6rem 3rem}.begroeting p{font-size:1.04rem}.kortvak{padding:1.4rem}.vaktitel h2{font-size:1.6rem}.dossierlinks a{padding:.24rem 0}.vrijwilligerspin,.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop,.knop{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop{outline:2px solid var(--papier);outline-offset:1px;box-shadow:0 2px 4px #26190c32}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.vrijwilligerspin,.lidknop,#hoofdmenu .inloggen,.dorpsbrief .knop,.knop):hover{transform:perspective(500px) translateY(-3px) rotateX(4deg) scale(1.045);filter:drop-shadow(2px 6px 3px #392d2445)}}
+@media(max-width:72rem){.hoofdbalk{flex-wrap:wrap}.met-script .menuknop{display:flex}.met-script #hoofdmenu:not(.menu-open){display:none}#hoofdmenu{width:100%;flex-wrap:wrap;justify-content:flex-start;padding:.65rem 0}}
+@media(max-width:52rem){.kennismaking,.kennismaking.gidskaarten{grid-template-columns:repeat(2,minmax(0,1fr))}.dorpkeus>div{left:0;right:auto}}
+@media(max-width:35rem){.kennismaking,.kennismaking.gidskaarten{grid-template-columns:1fr}.met-script #hoofdmenu.menu-open{display:flex;align-items:stretch;flex-direction:column}.dorpkeus>div{position:static;width:100%;box-shadow:none}.toekomstrand img{max-height:none}.landschap{margin-bottom:2.1rem}}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(button, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief, .kaart, .affiche, .keuzerij article, .dorpsgroepen section, .gidsdeel, .profielalbum figure) {
+    transition: translate .16s ease-out, box-shadow .16s ease-out;
+  }
+  :where(button:enabled, .dorpskaart, .kennismaking article, .kortvak, .agenda-kaartengroep article, .gidskaart, .faqvraag, .dorpsbrief, .kaart, .affiche, .keuzerij article, .dorpsgroepen section, .gidsdeel, .profielalbum figure):hover {
+    translate: 0 -2px;
+  }
+}
+
+.kennismaking article > img { width: calc(100% + 2rem); max-width: none; height: auto; aspect-ratio: 1.9; object-fit: cover; margin: -1rem -1rem .9rem; }
+
+.briefkeuzes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem}
+.briefkeuzes section {padding:1.15rem;border:1px solid var(--lijn);border-radius:1rem;background:var(--papier)}
+.briefkeuzes h2 {margin-top:0}
+.briefkeuzes form {display:grid;gap:.8rem;justify-items:start}
+.briefkeuzes input[type=email] {width:100%;max-width:none;box-sizing:border-box;padding:.55rem;font:inherit;border:1px solid var(--sub);border-radius:.4rem;background:var(--papier);color:var(--inkt)}
+.briefkeuzes .brieftoestemming {display:flex;align-items:baseline;gap:.45rem}
+.briefkeuzes p {font-size:.9em;margin:0}
+
+.keuzerij > article, .gidsintro > div, .gidskaart > span, .gidsfilters > label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.keuzerij, .gidsintro, .gidskaart { overflow-wrap: anywhere; }
+.gidsfilters input, .gidsfilters select { width: 100%; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 39rem) {
+  .keuzerij { grid-template-columns: minmax(0, 1fr); }
+  .gidsintro > div { max-width: 100%; }
+}

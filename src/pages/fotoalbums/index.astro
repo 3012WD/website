@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import albums from '../../data/fotoalbums.json';
+---
+
+<Site titel="Fotoalbums · 3012WD">
+  <article class="breedte binnenpagina leespagina">
+    <h1>Fotoalbums</h1>
+    <p>Bekijk de foto's van onze activiteiten in Google Photos.</p>
+    <ul class="albumlijst">
+      {albums.map((album) => (
+        <li>
+          <a href={album.url}>{album.naam}</a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Site>

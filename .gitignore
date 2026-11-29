@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.log
+
+tmp/
+output/
+.cms-inhoud/
+.import-3012wd/
+
+.wd/
+.wrangler/
+.dev.vars*
+
+.wd-publicatie.json
+
+# Vrijgave van de afzonderlijke private inhoudsrepository
+/redactie/
+/public/media/
+/public/affiches/

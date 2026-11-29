@@ -1,0 +1,32 @@
+---
+import Site from '../../layouts/Site.astro';
+import { redactieAgenda } from '../../lib/agenda-inhoud';
+import { vandaag, maandTitel, gegroepeerd, tijdvak } from '../../lib/agenda.mjs';
+import { pad, datumtekst } from '../../lib/paden';
+import '../../css/agenda.css';
+const groepen = gegroepeerd(redactieAgenda.filter(item => item.datum >= vandaag()));
+---
+<Site titel="Dorpsagenda · 3012WD">
+  <div class="agenda-pagina breedte blok" data-volledige-agenda data-agenda={JSON.stringify(redactieAgenda)}>
+    <header><div><h1>Dorpsagenda</h1><a id="agenda-indienen" class="knop" href={pad('buurtportaal/?actie=activiteit')}>Eigen activiteit indienen</a></div></header>
+    <nav class="agenda-keuzes" aria-label="Weergave van de dorpsagenda" hidden>
+      <button type="button" data-lijst aria-pressed="true">Datumlijst</button>
+      <button type="button" data-kalender aria-pressed="false">Maandkalender</button>
+    </nav>
+    <div data-lijstpaneel>{groepen.length ? groepen.map(([maand, items]) => <section><h2>{maandTitel(maand)}</h2><ul>{items.map(item => <li><time datetime={item.datum}>{[datumtekst(item.datum), tijdvak(item.aanvang, item.einde)].filter(Boolean).join(' · ')}</time><h3><a href={item.url}>{item.titel}</a></h3><p>{item.locatie} {item.status !== 'gepland' && <strong>{item.status}</strong>}</p></li>)}</ul></section>) : <p class="agenda-leeg">Geen actuele agendapunten</p>}</div>
+    <section data-maandpaneel hidden aria-label="Maandkalender">
+      <div class="agenda-maandkop"><button type="button" data-vorige aria-label="Vorige maand">←</button><h2 data-maandtitel aria-live="polite"></h2><button type="button" data-volgende aria-label="Volgende maand">→</button></div>
+      <table><caption class="verborgen">Activiteiten per dag</caption><thead><tr>{['Ma','Di','Wo','Do','Vr','Za','Zo'].map(dag => <th scope="col">{dag}</th>)}</tr></thead><tbody></tbody></table>
+      <p data-maandleeg hidden>Geen activiteiten in deze maand.</p>
+    </section>
+    <noscript>Je kunt de activiteiten hierboven per datum bekijken.</noscript>
+    <p class="agenda-archief"><a href={pad('dorp/activiteiten/')}>Eerdere activiteiten van 3012WD</a></p>
+    <p data-agendastatus role="status"></p>
+  </div>
+</Site>
+<script>
+  import '../../lib/agenda-weergave';
+  import {proefLink} from '../../lib/portaal-publiek.mjs';
+  const indienen=document.querySelector<HTMLAnchorElement>('#agenda-indienen')!;
+  indienen.href=proefLink(indienen.href);
+</script>

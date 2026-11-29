@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import {pad} from '../../lib/paden';
+const vragen=[
+ ['Kan ik als bewoner meedoen?','Iedereen uit Wilsele-Dorp kan aansluiten bij activiteiten of meedenken in een werkgroep. Via Lid worden kies je of je een buurtaccount wil maken, contact zoekt met de vzw of de nieuwsbrief wil ontvangen.','Bekijk de mogelijkheden','lid-worden/'],
+ ['Hoe dien ik een activiteit in?','Meld je aan met je persoonlijke buurtaccount. Geef een titel, datum, plaats en beschrijving op. De redactie bekijkt je voorstel. Na goedkeuring verschijnt het in de dorpsagenda.','Eigen activiteit indienen','buurtportaal/?actie=activiteit'],
+ ['Hoe beheer ik de pagina van mijn vereniging of zaak?','Vraag met je eigen account een profiel aan. Staat je organisatie al in de gids, vraag dan het beheer van die vermelding. Zodra de redactie heeft gecontroleerd dat je de organisatie vertegenwoordigt, kun je zelf je contactgegevens, beelden en activiteiten bijwerken.','Naar het buurtportaal','buurtportaal/'],
+ ['Bij wie kan ik terecht met een dorpsvraag?','WD Milieu volgt natuur en leefmilieu op, WD Ruimte werkt aan de inrichting van het dorp en WD Sociaal organiseert ontmoetingen. WD Algemeen verbindt de werkgroepen en volgt de verkiezingsdossiers op. Op de contactpagina vind je hun aanspreekpunten.','Contactpersonen','dorp/3012wd/contact/'],
+ ['Hoe krijg ik de nieuwsbrief of schrijf ik me uit?','Op de nieuwsbriefpagina kies je Inschrijven of Uitschrijven en geef je het e-mailadres op waarop je onze berichten wil ontvangen of stopzetten. Je hebt hiervoor geen buurtaccount nodig.','Nieuwsbrief beheren','nieuwsbrief/'],
+ ['Waar vind ik oudere verslagen of verkiezingsdebatten?','De werkgroepen bewaren hun dossiers en verslagen. Bij WD Algemeen vind je de verkiezingen van 2018 en 2024. Via het inhoudsoverzicht kun je een onderwerp ook op naam zoeken.','Zoek een onderwerp','dorp/']
+];
+---
+<Site titel="Veelgestelde vragen · 3012WD"><section class="breedte binnenpagina smalle-tekst"><header><h1>Veelgestelde vragen</h1></header>{vragen.map(([vraag,antwoord,naam,route])=><details class="faqvraag"><summary>{vraag}</summary><p>{antwoord}</p><p><a href={pad(route)}>{naam} →</a></p></details>)}</section></Site>

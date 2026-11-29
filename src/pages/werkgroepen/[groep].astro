@@ -1,0 +1,7 @@
+---
+import { dorpspad } from '../../lib/dorp';
+export function getStaticPaths() {
+  return ['wd-algemeen','wd-milieu','wd-sociaal','wd-ruimte'].map(groep => ({ params: { groep } }));
+}
+return Astro.redirect(dorpspad('/werkgroepen/' + Astro.params.groep));
+---

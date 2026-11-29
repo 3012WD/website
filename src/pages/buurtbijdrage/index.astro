@@ -1,0 +1,39 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../css/buurtportaal.css';
+---
+<Site titel="Buurtbijdrage · 3012WD">
+<article class="breedte blok buurtgids">
+  <h1 id="titel">Buurtbijdrage</h1><p id="detailmelding" role="status">Bijdrage ophalen…</p>
+  <p id="intro" class="detailtekst"></p><p id="plaats"></p><div id="detailacties" class="portaalacties"></div>
+  <noscript>Schakel JavaScript in om deze bijdrage te lezen.</noscript>
+</article>
+<script>
+ import {leesPubliekeBijdragen,portaalPad,proefLink} from '../../lib/portaal-publiek.mjs';
+ import {tekenProfiel} from '../../lib/gidsdetail.mjs';
+ import {bedienKaart} from '../../lib/gidsweergave.mjs';
+ import {ics} from '../../lib/agenda.mjs';
+ const melding=document.getElementById('detailmelding')!, acties=document.getElementById('detailacties')!;
+ function link(tekst:string,url:string){const a=document.createElement('a');a.textContent=tekst;a.href=url;acties.append(a);return a;}
+ try{
+   const id=new URLSearchParams(location.search).get('id');
+   const alle=await leesPubliekeBijdragen();const item=alle.find(x=>x.id===id);
+   if(!item)melding.textContent='Deze bijdrage is niet beschikbaar.';
+   else if(item.soort!=='activiteit'){const root=document.querySelector('article.buurtgids')!;root.classList.add('organisatieprofiel');tekenProfiel(root,item,alle);bedienKaart(root);}else{
+     const activiteit=item.soort==='activiteit';
+     document.getElementById('titel')!.textContent=item.titel;document.title=item.titel+' · 3012WD';
+     melding.textContent=activiteit?'Activiteit':item.soort==='vereniging'?'Vereniging':'Ondernemer';
+     document.getElementById('intro')!.textContent=item.intro;
+     if(activiteit){
+       const dag=new Intl.DateTimeFormat('nl-BE',{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.datum+'T12:00:00Z'));
+       document.getElementById('plaats')!.textContent=[dag,item.aanvang,item.locatie,item.status==='gepland'?'':item.status].filter(Boolean).join(' · ');
+       const url=URL.createObjectURL(new Blob([ics({...item,id:'buurt-'+item.id},new Date())],{type:'text/calendar;charset=utf-8'}));
+       link('Toevoegen aan mijn kalender',url).download='buurtactiviteit.ics';
+       window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
+     } else if(item.website){link('Website van de organisatie',item.website);}
+     const terug=activiteit?'agenda':item.soort==='vereniging'?'verenigingen':'ondernemers';
+     link(activiteit?'Naar de dorpsagenda':'Naar de gids',proefLink(portaalPad(terug+'/')));
+   }
+ } catch {melding.textContent='De buurtbijdrage kon niet worden opgehaald. Probeer later opnieuw.';}
+</script>
+</Site>

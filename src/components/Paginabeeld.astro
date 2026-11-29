@@ -1,0 +1,25 @@
+---
+import { brandpunt, type Paginabeeld } from '../lib/dorpsbeelden';
+import { versiepad } from '../lib/versiepad';
+import { pad } from '../lib/paden';
+interface Props { beeld: Paginabeeld; volledig?: string }
+const { beeld, volledig } = Astro.props;
+const src = beeld.grafiek ? pad(beeld.bestand) : versiepad(beeld.bestand);
+const mobiel = beeld.mobiel ? pad(beeld.mobiel) : beeld.bestand.replace(/^\//, '') === 'illustraties/vlak.webp' ? versiepad('illustraties/dorpscollage-mobiel.webp') : '';
+---
+<figure class="paginabeeld breedte" data-paginabeeld>
+  <picture>
+    {mobiel && <source media="(max-width:39rem)" srcset={mobiel}/>}
+    <img width="1600" height="400" fetchpriority="high" src={src} alt={beeld.alt} style={{ objectPosition: brandpunt(beeld.bestand) }}/>
+  </picture>
+  <figcaption hidden={!volledig && !beeld.bijschrift}>
+    {volledig ? <a href={src}>{volledig}</a> : beeld.bijschrift}
+  </figcaption>
+</figure>
+<style>
+  .paginabeeld { margin-block: 0; }
+  picture { display: block; width: 100%; aspect-ratio: 4; overflow: hidden; border-radius: 1.35rem; background: var(--zacht); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: .45rem; text-align: right; color: var(--sub); font-size: .9rem; }
+  @media (max-width:39rem) { picture { aspect-ratio: 2.3; border-radius: 1rem; } }
+</style>
