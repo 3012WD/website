@@ -55,6 +55,7 @@ test('Het formulier vereist dev, dezelfde oorsprong en een ondertekende serveraa
       throw Error('GET mag nooit wijzigen')
     },
   )
+  assert.equal(get.headers.get('referrer-policy'), 'strict-origin')
   assert.match(await get.text(), /method="post"/)
 })
 test('Sheets wordt eenmaal aangemaakt met Brusselse tijdzone en een ondersteunde standaardlandinstelling', async () => {
