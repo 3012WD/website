@@ -22,7 +22,13 @@
       "vars": {
         "INHOUD_TAK": "dev",
         "INHOUD_REPO": "3012WD/website-inhoud"
-      }
+      },
+      "services": [
+        {
+          "binding": "PORTAAL",
+          "service": "3012wd-portaal-dev"
+        }
+      ]
     },
     "productie": {
       "name": "3012wd-redactie",

@@ -15,7 +15,7 @@ const cfg = {
   name: naam,
   main: resolve('diensten/buurtportaal/worker.mjs'),
   compatibility_date: '2026-11-20',
-  workers_dev: test,
+  workers_dev: false,
   preview_urls: false,
   d1_databases: [
     { binding: 'DB', database_name: naam, database_id: db, jurisdiction: 'eu' },

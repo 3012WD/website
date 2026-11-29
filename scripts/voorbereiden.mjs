@@ -15,7 +15,7 @@ if (
   (!dev || process.env.PUBLIC_BUURTPORTAAL_API) &&
   process.env.PUBLIC_BUURTPORTAAL_API !==
     (dev
-      ? 'https://3012wd-portaal-dev.3012wd.workers.dev'
+      ? 'https://3012wd-ontwikkeling.3012wd.workers.dev/buurtapi'
       : 'https://3012wd-portaal-main.3012wd.workers.dev')
 )
   throw Error('Onjuiste portaalomgeving.')

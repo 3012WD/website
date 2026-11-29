@@ -149,6 +149,14 @@ export default {
         ),
       )
     const pad = url.pathname
+    if (env.INHOUD_TAK === 'dev' && pad.startsWith('/buurtapi/')) {
+      const doel = new URL(req.url)
+      doel.pathname = pad.slice('/buurtapi'.length)
+      const intern = new Request(doel, req)
+      intern.headers.delete('Cookie')
+      intern.headers.delete('Cf-Access-Jwt-Assertion')
+      return env.PORTAAL.fetch(intern)
+    }
     if (pad === '/_nieuwsbrief') return nieuwsbrieftest(req, env, asset)
     if (pad === '/' && env.INHOUD_TAK === 'main')
       return Response.redirect(url.origin + '/beheer/werkplaats/', 302)

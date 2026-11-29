@@ -21,7 +21,7 @@ jobs:
       WD_INHOUD: ${{ github.workspace }}/.cms-inhoud
       WD_STAAT: ${{ github.workspace }}/.wd-publicatie.json
       PUBLIC_ONTWIKKELING: ${{ github.ref_name == 'dev' && 'ja' || 'nee' }}
-      PUBLIC_BUURTPORTAAL_API: ${{ github.ref_name == 'dev' && 'https://3012wd-portaal-dev.3012wd.workers.dev' || 'https://3012wd-portaal-main.3012wd.workers.dev' }}
+      PUBLIC_BUURTPORTAAL_API: ${{ github.ref_name == 'dev' && 'https://3012wd-ontwikkeling.3012wd.workers.dev/buurtapi' || 'https://3012wd-portaal-main.3012wd.workers.dev' }}
       PUBLIC_NIEUWSBRIEF_FORMULIER: ${{ secrets.NIEUWSBRIEF_FORMULIER }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803

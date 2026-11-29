@@ -15,7 +15,7 @@ export async function leesPubliekeBijdragen() {
     return proefPubliek();
   }
   const r = await fetch(api + '/publiek' + (proefmodus() ? '?proef=1' : ''), {
-    credentials: 'omit',
+    credentials: 'same-origin',
     signal: AbortSignal.timeout(10000),
   });
   if (!r.ok) throw new Error('De buurtbijdragen zijn tijdelijk niet beschikbaar.');
