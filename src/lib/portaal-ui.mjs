@@ -1,13 +1,11 @@
 import { fotoUrl } from './profiel-links.mjs';
-import { profielEditor, lokaalBeeld } from './profiel-formulier.mjs';
+import { profielEditor } from './profiel-formulier.mjs';
 import { api, portaalPad } from './portaal-publiek.mjs';
-import { proefaccounts, proefOverzicht, proefPubliek, proefSchrijf } from './portaal-demo.mjs';
 import { isOrganisatie, magBeheren } from '../../diensten/buurtportaal/model.mjs';
 const el = (id) => document.getElementById(id);
 const formulier = el('bijdrage'),
   melding = el('portaalmelding');
 const startactie = new URLSearchParams(location.search).get('actie');
-let interneProef = !api;
 let aanvraag = null;
 let gebruiker = null,
   token = null,
@@ -59,20 +57,12 @@ async function verzoek(pad, invoer) {
   return data;
 }
 async function herlaad() {
-  if (api) {
-    const data = await verzoek('/overzicht');
-    gebruiker = data.gebruiker;
-    rijen = data.rijen;
-    interneProef = data.interneProef;
-    const r = await fetch(api + '/publiek' + (interneProef ? '?proef=1' : ''), {
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!r.ok) throw new Error('De organisatiegids kon niet worden geladen.');
-    gids = await r.json();
-  } else {
-    rijen = proefOverzicht(gebruiker);
-    gids = proefPubliek();
-  }
+  const data = await verzoek('/overzicht');
+  gebruiker = data.gebruiker;
+  rijen = data.rijen;
+  const r = await fetch(api + '/publiek', { signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error('De organisatiegids kon niet worden geladen.');
+  gids = await r.json();
   el('aanmelden').hidden = true;
   el('werkruimte').hidden = false;
   el('account').textContent = gebruiker.naam || gebruiker.email;
@@ -209,10 +199,6 @@ function tekenOverzicht() {
           fig.append(img, element('figcaption', [f.alt, f.bijschrift].filter(Boolean).join(' · ')));
           details.append(fig);
           try {
-            if (!api) {
-              img.src = lokaalBeeld(f.id, true);
-              continue;
-            }
             const resp = await fetch(fotoUrl(f.id, true, true), {
               headers: { Authorization: 'Bearer ' + token },
             });
@@ -252,8 +238,7 @@ function tekenOverzicht() {
       );
     if (r.publiek) {
       const a = element('a', 'Publieke pagina');
-      const weergave = !api ? '&oefen=1' : '';
-      a.href = portaalPad('buurtbijdrage/?id=' + r.id + weergave);
+      a.href = portaalPad('buurtbijdrage/?id=' + r.id);
       acties.append(a);
     }
     if (acties.childElementCount) kaart.append(acties);
@@ -276,8 +261,7 @@ function bevestigBesluit(r, actie) {
 function beslis(r, actie) {
   return handel(async () => {
     const i = { id: r.id, actie, versie: r.versie };
-    if (api) await verzoek('/beoordeling', i);
-    else proefSchrijf(gebruiker, i, true);
+    await verzoek('/beoordeling', i);
     await herlaad();
     toonMelding('Beslissing opgeslagen.');
   });
@@ -297,8 +281,7 @@ formulier.addEventListener('submit', (e) => {
       organisatie: f.get('organisatie') || null,
       inhoud,
     };
-    if (api) await verzoek('/bijdragen', i);
-    else proefSchrijf(gebruiker, i);
+    await verzoek('/bijdragen', i);
     formulier.hidden = true;
     await herlaad();
     toonMelding('Opgeslagen. In het overzicht zie je de publicatiestatus.');
@@ -354,26 +337,8 @@ function login(actie) {
   }, 1500);
   window.addEventListener('message', klaar);
 }
-el('cloud-start').hidden = !api;
-el('lokale-start').hidden = Boolean(api);
-el('lokale-links').hidden = Boolean(api);
-el('afmelden').textContent = api ? 'Uitloggen' : 'Wissel van proefrol';
-if (!api) {
-  for (const u of proefaccounts)
-    el('proefaccounts').append(
-      knop(u.naam, () =>
-        handel(async () => {
-          gebruiker = u;
-          toonMelding('');
-          await herlaad();
-          openStart();
-        }),
-      ),
-    );
-} else {
-  el('login').addEventListener('click', () => login(startactie));
-  el('registreer').addEventListener('click', () => login('registreren'));
-}
+el('login')?.addEventListener('click', () => login(startactie));
+el('registreer')?.addEventListener('click', () => login('registreren'));
 el('afmelden').addEventListener('click', uitloggen);
 el('nieuwe-activiteit').addEventListener('click', () => invoer('activiteit'));
 el('nieuw-profiel').addEventListener('click', () => invoer('profiel'));

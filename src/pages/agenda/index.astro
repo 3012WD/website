@@ -26,7 +26,4 @@ const groepen = gegroepeerd(redactieAgenda.filter(item => item.datum >= vandaag(
 </Site>
 <script>
   import '../../lib/agenda-weergave';
-  import {proefLink} from '../../lib/portaal-publiek.mjs';
-  const indienen=document.querySelector<HTMLAnchorElement>('#agenda-indienen')!;
-  indienen.href=proefLink(indienen.href);
 </script>

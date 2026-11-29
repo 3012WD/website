@@ -3,22 +3,20 @@ import {readdirSync} from 'node:fs';
 import Profielvelden from '../../components/Profielvelden.astro';
 import Site from '../../layouts/Site.astro';
 import '../../css/buurtportaal.css';
-import {pad} from '../../lib/paden';
 const logos=readdirSync('public/media').filter(naam=>/^logo-[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/.test(naam)).sort().map(naam=>'/media/'+naam);
-const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
+const aangesloten = Boolean(import.meta.env.PUBLIC_BUURTPORTAAL_API);
+const ontwikkeling = import.meta.env.PUBLIC_ONTWIKKELING === 'ja';
 ---
 <Site titel="Buurtportaal · 3012WD">
 <article class="breedte blok portaal" id="portaal">
   <header><h1>Buurtportaal</h1></header>
   <section id="aanmelden">
-    <div id="lokale-start" hidden={!lokaal}><h2>Probeer het buurtportaal</h2><p>Gebruik fictieve gegevens. Je kunt in dit tabblad als bewoner iets indienen, als redacteur beoordelen en als vereniging een profiel bijwerken.</p>
-    <div class="portaalacties" id="proefaccounts"></div></div>
-    <div id="cloud-start" hidden={lokaal}><p>Maak een buurtaccount en bevestig je e-mailadres. De redactie beoordeelt nieuwe organisatieprofielen, aanvragen om een bestaand profiel te beheren en activiteiten die bewoners indienen.</p><button type="button" id="login">Inloggen met e-mail</button> <button type="button" id="registreer">Buurtaccount maken</button>
-    {import.meta.env.PUBLIC_ONTWIKKELING === 'ja' && <p><a href={pad('buurtportaal/?oefen=1')}>Oefenen zonder account</a> met fictieve gegevens in dit tabblad.</p>}</div>
+    {aangesloten ? <div><p>{ontwikkeling ? "Log in met het bevestigde buurtaccount voor deze ontwikkelsite." : "Maak een buurtaccount en bevestig je e-mailadres."} De redactie beoordeelt nieuwe organisatieprofielen, aanvragen om een bestaand profiel te beheren en activiteiten die bewoners indienen.</p>
+    <button type="button" id="login">Inloggen met e-mail</button> {!ontwikkeling && <button type="button" id="registreer">Buurtaccount maken</button>}</div> : <p>Het buurtportaal is in deze omgeving niet aangesloten.</p>}
   </section>
   <p class="portaalmelding" id="portaalmelding" role="status"></p>
   <section id="werkruimte" hidden>
-    <div class="portaalacties"><strong id="account"></strong><button type="button" id="afmelden">{lokaal?'Wissel van proefrol':'Uitloggen'}</button></div>
+    <div class="portaalacties"><strong id="account"></strong><button type="button" id="afmelden">Uitloggen</button></div>
     <div class="portaalacties"><button type="button" id="nieuwe-activiteit">Eigen activiteit indienen</button><button type="button" id="nieuw-profiel">Profiel aanvragen</button><button type="button" id="claim">Bestaand profiel beheren</button></div>
     <form id="bijdrage" hidden>
       <h2 id="formtitel"></h2>
@@ -36,7 +34,6 @@ const lokaal = !import.meta.env.PUBLIC_BUURTPORTAAL_API;
       <div class="portaalacties"><button type="submit">Opslaan</button><button type="button" id="annuleer">Annuleren</button></div>
     </form>
     <section><h2 id="overzichtstitel">Mijn bijdragen</h2><div id="bijdragen"></div></section>
-    <p id="lokale-links" hidden={!lokaal} class="portaalacties"><a href={pad('verenigingen/?oefen=1')}>Proefverenigingen bekijken</a><a href={pad('ondernemers/?oefen=1')}>Proefondernemers bekijken</a><a href={pad('agenda/?oefen=1')}>Proefagenda bekijken</a></p>
   </section>
   <dialog id="portaalbesluit" aria-labelledby="besluitvraag">
     <p id="besluitvraag"></p>

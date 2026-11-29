@@ -9,7 +9,7 @@ import '../../css/buurtportaal.css';
   <noscript>Schakel JavaScript in om deze bijdrage te lezen.</noscript>
 </article>
 <script>
- import {leesPubliekeBijdragen,portaalPad,proefLink} from '../../lib/portaal-publiek.mjs';
+ import {leesPubliekeBijdragen,portaalPad} from '../../lib/portaal-publiek.mjs';
  import {tekenProfiel} from '../../lib/gidsdetail.mjs';
  import {bedienKaart} from '../../lib/gidsweergave.mjs';
  import {ics} from '../../lib/agenda.mjs';
@@ -32,7 +32,7 @@ import '../../css/buurtportaal.css';
        window.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
      } else if(item.website){link('Website van de organisatie',item.website);}
      const terug=activiteit?'agenda':item.soort==='vereniging'?'verenigingen':'ondernemers';
-     link(activiteit?'Naar de dorpsagenda':'Naar de gids',proefLink(portaalPad(terug+'/')));
+     link(activiteit?'Naar de dorpsagenda':'Naar de gids',portaalPad(terug+'/'));
    }
  } catch {melding.textContent='De buurtbijdrage kon niet worden opgehaald. Probeer later opnieuw.';}
 </script>

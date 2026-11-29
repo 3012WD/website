@@ -1,5 +1,5 @@
 import { bloknamen, indelingen } from '../../diensten/buurtportaal/profiel.mjs';
-import { portaalPad, proefLink } from './portaal-publiek.mjs';
+import { portaalPad } from './portaal-publiek.mjs';
 export const ontsnap = (waarde) =>
   String(waarde ?? '').replace(
     /[&<>"']/g,
@@ -145,7 +145,7 @@ export function profielHtml(p, { fotos = [], activiteiten = [], claim = '', bron
     '</div>';
   return (
     '<nav class="gidspad" aria-label="Kruimelpad">' +
-    a(naam, proefLink(portaalPad(gids + '/'))) +
+    a(naam, portaalPad(gids + '/')) +
     '</nav>' +
     (p.voorbeeld
       ? '<p class="voorbeeldmelding"><strong>Fictief voorbeeld</strong> · Dit profiel toont hoe een eigen pagina eruit kan zien. De organisatie, contactgegevens en activiteiten zijn verzonnen.</p>'

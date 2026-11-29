@@ -2,7 +2,6 @@ import { categorielijst, fotoUrl } from './profiel-links.mjs';
 import { bloknamen, MAX_FOTOS, MAX_GROOT, MAX_KLEIN } from '../../diensten/buurtportaal/profiel.mjs';
 import { api } from './portaal-publiek.mjs';
 
-const opslag = '3012wd-oefenbeelden-v1';
 const MAX_BRON = 8 * 1024 * 1024;
 const tekstvelden = [
   'verhaal',
@@ -13,19 +12,6 @@ const tekstvelden = [
   'uren',
   'toegankelijkheid',
 ];
-const bestandNaarUrl = (blob) =>
-  new Promise((ok, nee) => {
-    const lezer = new FileReader();
-    lezer.onerror = () => nee(Error('Foto lezen is mislukt.'));
-    lezer.onload = () => ok(lezer.result);
-    lezer.readAsDataURL(blob);
-  });
-function lokaleBeelden() {
-  return JSON.parse(sessionStorage.getItem(opslag) || '{}');
-}
-export function lokaalBeeld(id, klein) {
-  return lokaleBeelden()[id]?.[klein ? 'klein' : 'groot'] || '';
-}
 async function verklein(bitmap, maxKant, maxBytes) {
   let schaal = Math.min(1, maxKant / Math.max(bitmap.width, bitmap.height));
   for (let poging = 0; poging < 6; poging++) {
@@ -122,10 +108,6 @@ export function profielEditor(form, token) {
         }),
       );
       beelden.append(vak);
-      if (!api) {
-        img.src = lokaalBeeld(f.id, true);
-        continue;
-      }
       try {
         const r = await fetch(fotoUrl(f.id, true, true), {
           headers: { Authorization: 'Bearer ' + token() },
@@ -171,28 +153,16 @@ export function profielEditor(form, token) {
       } finally {
         bitmap.close();
       }
-      let id;
-      if (api) {
-        const kop = new Uint8Array(4);
-        new DataView(kop.buffer).setUint32(0, groot.size);
-        const r = await fetch(api + '/foto?profiel=' + encodeURIComponent(bij), {
-          method: 'POST',
-          headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/octet-stream' },
-          body: new Blob([kop, groot, klein]),
-        });
-        const antwoord = await r.json();
-        if (!r.ok) throw Error(antwoord.melding || 'Upload mislukt.');
-        id = antwoord.id;
-      } else {
-        id = crypto.randomUUID();
-        const alle = lokaleBeelden();
-        alle[id] = { groot: await bestandNaarUrl(groot), klein: await bestandNaarUrl(klein) };
-        try {
-          sessionStorage.setItem(opslag, JSON.stringify(alle));
-        } catch {
-          throw Error('Dit tabblad heeft onvoldoende ruimte. Begin zo nodig een nieuwe oefensessie.');
-        }
-      }
+      const kop = new Uint8Array(4);
+      new DataView(kop.buffer).setUint32(0, groot.size);
+      const r = await fetch(api + '/foto?profiel=' + encodeURIComponent(bij), {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/octet-stream' },
+        body: new Blob([kop, groot, klein]),
+      });
+      const antwoord = await r.json();
+      if (!r.ok) throw Error(antwoord.melding || 'Upload mislukt.');
+      const id = antwoord.id;
       if (bij !== profiel) return;
       fotos.push({ id, alt: '', bijschrift: '' });
       await tekenFotos();

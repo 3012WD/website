@@ -22,11 +22,9 @@ const rijen=vereniging?[...basis].sort((a,b)=>a.titel.localeCompare(b.titel,'nl-
 <script>
  import basis from '../data/basisverenigingen.json';
  import {fotoUrl} from '../lib/profiel-links.mjs';
- import {lokaalBeeld} from '../lib/profiel-formulier.mjs';
- import {api,leesPubliekeGids,portaalPad,proefLink} from '../lib/portaal-publiek.mjs';
+ import {api,leesPubliekeGids,portaalPad} from '../lib/portaal-publiek.mjs';
  import {gidskaart,slug} from '../lib/gidsweergave.mjs';
  const soort=document.querySelector<HTMLElement>('[data-gids]')!.dataset.gids!;
- const portaal=document.querySelector<HTMLAnchorElement>('#gidsportaal')!;portaal.href=proefLink(portaal.href);
  const zoek=document.querySelector<HTMLInputElement>('#gidszoek')!, categorie=document.querySelector<HTMLSelectElement>('#gidscategorie')!;
  const melding=document.getElementById('gidsmelding')!,lijst=document.getElementById('gidslijst')!;
  const basisRijen=soort==='vereniging'?basis:[],basispaden=new Map(basis.map(p=>[p.id,portaalPad('verenigingen/'+slug(p.titel)+'/')]));
@@ -37,11 +35,11 @@ const rijen=vereniging?[...basis].sort((a,b)=>a.titel.localeCompare(b.titel,'nl-
   const treffers=rijen.filter(r=>(!categorie.value||categorie.value===r.categorie)&&zoektekst([r.titel,r.categorie,r.intro,r.verhaal].filter(Boolean).join(' ')).includes(zoekwaarde)).sort((a,b)=>a.titel.localeCompare(b.titel,'nl-BE'));
   melding.textContent=(treffers.length?treffers.length+' '+(soort==='vereniging'?(treffers.length===1?'vereniging':'verenigingen'):(treffers.length===1?'ondernemer':'ondernemers')):rijen.length?'Geen resultaten met deze filters.':'Er zijn nog geen profielen gepubliceerd.')+(fout?' De meest recente wijzigingen zijn tijdelijk niet beschikbaar.':'');
   lijst.innerHTML=treffers.map(r=>{
-    const foto=r.fotos?.[0];const beeld=foto?(api?fotoUrl(foto.id,true):lokaalBeeld(foto.id,true)):'';
-    return gidskaart(r,basispaden.has(r.id)?proefLink(basispaden.get(r.id)!):r.url,beeld);
+    const foto=r.fotos?.[0];const beeld=foto?fotoUrl(foto.id,true):'';
+    return gidskaart(r,basispaden.has(r.id)?basispaden.get(r.id)!:r.url,beeld);
   }).join('');
  }
  zoek.addEventListener('input',teken);categorie.addEventListener('change',teken);
- try{const online=await leesPubliekeGids(soort);const opId=new Map(basisRijen.map(p=>[p.id,p]));for(const r of online)opId.set(r.id,r);rijen=api?online:[...opId.values()];}catch{fout=true;}
+ try{const online=await leesPubliekeGids(soort);if(api)rijen=online;}catch{fout=true;}
  teken();
 </script>
